@@ -820,7 +820,13 @@ export function HomePage() {
 
       {/* Hidden share card for social media image generation */}
       <div style={{ position: "absolute", left: -9999, top: 0, pointerEvents: "none" }}>
-        <CycleShareCard ref={cycleShareCardRef} cycle={cycle} price={btcPrice} />
+        <CycleShareCard
+          ref={cycleShareCardRef}
+          cycle={cycle}
+          price={btcPrice}
+          pnl={pnl}
+          isPositionOpen={isPositionOpen}
+        />
       </div>
 
       {/* Preview modal — shows how the homepage looks after the 500-days-before-halving day.
