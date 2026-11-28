@@ -288,3 +288,13 @@ Changes are ready for deployment to Vercel. The git working tree contains only t
 **Change (this commit):** `refetchInterval` on the live price query now reads a ref updated by the stream hook — polling stops as soon as a ticker frame arrives and resumes only during an outage. The final buy-point entry query no longer polls at all. Result: with a healthy stream, 1,000 visitors add no per-minute price RPCs to our server; they only open their own exchange sockets.
 
 **Checks:** typecheck, 315 tests, build and scoped lint pass. Deployed as `0119f85` → Vercel `dpl_BZrZFL5yhmKQpFLWnbYRFv3uZtKs` (READY, aliased to `btc500.net`). Verified over a 75-second browser network capture with the hero showing `live · Coinbase`: exactly one same-origin XHR/Fetch (the Vercel analytics view) and zero price/server-function requests. One visitor therefore adds no recurring server price traffic while the stream is healthy.
+
+---
+
+## 2026-11-28 (follow-up 4) — share card leads with live P&L
+
+**Owner request:** the cycle card should show the current P&L like the homepage, not the countdown.
+
+**Change:** `CycleShareCard` (the 1080×1350 PNG behind "Copy cycle card" / "Download PNG") now receives the same `LivePnl` model as the homepage. Once the T−500 buy point has passed it leads with the signed paper profit/loss, return %, position value and day held; the supporting facts become entry price, live BTC mark and the fixed $50,000 investment. Before the buy point it keeps the cycle countdown. If the entry or live mark is missing, it shows an explicit pending state instead of inventing a number.
+
+**Checks:** typecheck, 315 tests, production build, scoped lint and Prettier all pass. Local SSR check showed the card matching the homepage figure (−$261 / −0.52%); live `btc500.net` HTML shows "Current P&L", "Entry · T−500 $59,837" and "BTC now · live mark $59,459". Commit `0dc683f`, Vercel deployment `btc500-1zlzqnrcy-cryptomarkettracks-projects.vercel.app` READY and serving the new markup.
