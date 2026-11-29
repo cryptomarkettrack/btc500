@@ -105,23 +105,28 @@ export function PaperBuyPage() {
     currentPriceUSD: btcPrice,
   });
 
-  // The published ledger waits for the entry day's final daily close. The live
-  // tracker uses the hourly close at the exact buy timestamp instead, so the
-  // visitor sees a marked position today; both are labelled as different
-  // methods and neither claims a guaranteed fill.
+  // One open-position mark, one entry price and one P&L across the pages: the
+  // live tracker reads the hourly close at the exact T−500 buy timestamp, which
+  // is the same entry the homepage hero, detail card and share card render from.
+  // It can mark from the buy instant on, so it is the open-position view whenever
+  // an entry and a mark exist and the window has not closed yet — the published
+  // ledger takes over after the exit rule fires. Neither path may invent a price,
+  // and neither may claim a guaranteed fill.
   const buyPointPriceRes = useQuery(buyPointPriceQuery(BUY_POINT_ISO));
   const live = buildLivePnl({
     nowISO: now.toISOString(),
     entryPriceUSD: buyPointPriceRes.data ?? null,
     currentPriceUSD: btcPrice,
   });
-  const showLive =
-    record.profitUSD === null &&
+  const liveAvailable =
     live.state === "open" &&
     live.profitUSD !== null &&
     live.returnFraction !== null &&
     live.entryPriceUSD !== null &&
     live.currentPriceUSD !== null;
+  // The live tracker marks the open position; the published ledger takes over
+  // once the rule has closed. Same window the homepage gates its live P&L on.
+  const showLive = liveAvailable && record.state !== "closed";
   const liveReturnPercent = live.returnFraction !== null ? live.returnFraction * 100 : null;
 
   const completed = simulatorRes.data?.cycles.filter((c) => c.returnMultiplier !== null) ?? [];
@@ -207,10 +212,10 @@ export function PaperBuyPage() {
                   </div>
                 </div>
                 <Badge
-                  variant={record.state === "live" ? "default" : "outline"}
-                  className={record.state === "live" ? "bg-primary" : "text-muted-foreground"}
+                  variant={showLive ? "default" : "outline"}
+                  className={showLive ? "bg-primary" : "text-muted-foreground"}
                 >
-                  {STATE_LABEL[record.state]}
+                  {STATE_LABEL[showLive ? "live" : record.state]}
                 </Badge>
               </div>
 
@@ -228,11 +233,19 @@ export function PaperBuyPage() {
                 <Field
                   label="Entry price"
                   value={
-                    record.entryPriceUSD !== null
-                      ? paperMoney(record.entryPriceUSD)
-                      : "Not yet published"
+                    showLive
+                      ? live.entryPriceUSD != null
+                        ? paperMoney(live.entryPriceUSD)
+                        : "Not yet published"
+                      : record.entryPriceUSD !== null
+                        ? paperMoney(record.entryPriceUSD)
+                        : "Not yet published"
                   }
-                  hint="BTC/USD close on the entry date"
+                  hint={
+                    showLive
+                      ? "Hourly close at the buy timestamp"
+                      : "BTC/USD close on the entry date"
+                  }
                 />
                 <Field
                   label="Exit rule · T+500"
@@ -241,15 +254,27 @@ export function PaperBuyPage() {
                 />
                 <Field
                   label="BTC held"
-                  value={record.btcHeld !== null ? `${record.btcHeld.toFixed(6)} BTC` : "—"}
+                  value={
+                    showLive
+                      ? live.btcHeld != null
+                        ? `${live.btcHeld.toFixed(6)} BTC`
+                        : "—"
+                      : record.btcHeld !== null
+                        ? `${record.btcHeld.toFixed(6)} BTC`
+                        : "—"
+                  }
                   hint="Fixed at entry"
                 />
                 <Field
                   label="BTC / USD now"
                   value={
-                    record.currentPriceUSD !== null
-                      ? paperMoney(record.currentPriceUSD)
-                      : "Unavailable"
+                    showLive
+                      ? live.currentPriceUSD != null
+                        ? paperMoney(live.currentPriceUSD)
+                        : "Unavailable"
+                      : record.currentPriceUSD !== null
+                        ? paperMoney(record.currentPriceUSD)
+                        : "Unavailable"
                   }
                   hint={
                     liveBtc.streaming
@@ -326,7 +351,7 @@ export function PaperBuyPage() {
                 </div>
                 <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
                   {showLive
-                    ? `Live tracker = ${paperMoney(PAPER_NOTIONAL_USD)} × (mark ÷ 00:00 UTC hourly close − 1). Entry ${paperMoney(live.entryPriceUSD!)} on ${BUY_POINT_LABEL}, mark ${paperMoney(live.currentPriceUSD!)}. The published daily-close ledger is still pending and may lock a different close at 00:00 UTC. Paper result, not a guaranteed fill.`
+                    ? `Live tracker = ${paperMoney(PAPER_NOTIONAL_USD)} × (mark ÷ 00:00 UTC hourly close − 1). Entry ${paperMoney(live.entryPriceUSD!)} on ${BUY_POINT_LABEL}, mark ${paperMoney(live.currentPriceUSD!)}. The published daily-close ledger locks the entry date's close once that day finalises; neither figure is a guaranteed fill.`
                     : record.state === "scheduled"
                       ? `The ${paperMoney(PAPER_NOTIONAL_USD)} is uninvested until ${paperLongDate(buyDateISO)}. No P&L exists before entry — this is not a live trade.`
                       : record.returnPercent !== null

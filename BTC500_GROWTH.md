@@ -388,3 +388,34 @@ state — `src/lib/llms-dates.ts` already documents the same drift on 2026-11-12
    calendar is the only recurring hook and it is now internally consistent.
 
 **Not committed or pushed** — the owner asked for no automatic commit/push on this change.
+
+---
+
+## 2026-11-29 — home page and /paper-buy showed two different buy prices for the open position
+
+**Owner ask:** the home page and the paper-buy page said two different prices for the
+buy — sync them.
+
+**Finding:** both pages were right, but from two views of the same position. The
+homepage hero, detail card and share card render the open position from the shared live
+P&L model (`buildLivePnl` → hourly BTC/USD close at the exact T−500 buy timestamp,
+`2026-11-28T00:00:00Z`). The `/paper-buy` ledger gated its live-tracker view on
+`record.profitUSD === null` — i.e. on the published daily close still being pending — so
+the moment the entry day's daily close published and the ledger took over, the buy price
+jumped from the hourly close at the buy instant (home: `$59,837`) to the entry-date daily
+close, while the homepage kept the hourly close.
+
+**Change:** `src/components/paper/PaperBuyPage.tsx` now derives the open-position view
+(`showLive`) from the live mark being available and the rule not yet closed, not from the
+ledger's daily close. The live tracker therefore renders — with the same entry price, mark
+and P&L — whenever the position can be marked, which is the same gate the homepage applies
+while the window is open; the published ledger takes over only after the T+500 exit fires.
+The entry-price field, BTC-held and BTC/USD-now fields now read from the same live figures
+the P&L block reads, and the live-tracker copy no longer claims the daily-close ledger is
+"still pending".
+
+**Checks:** typecheck, 323 tests, production build, Prettier and scoped ESLint all pass.
+Diff: `src/components/paper/PaperBuyPage.tsx` only.
+
+**Next:** deploy and watch that the two pages render the same entry price and mark while
+the window is open; the divergence cannot recur without a second entry source being added.
