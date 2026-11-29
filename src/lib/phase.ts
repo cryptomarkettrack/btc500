@@ -1,4 +1,4 @@
-import { WINDOW_DAYS } from "./halvings.ts";
+import { WINDOW_DAYS, publishedBuyDate } from "./halvings.ts";
 
 export type Phase = "wait-buy" | "wait-sell" | "done";
 
@@ -33,7 +33,13 @@ export function daysBetween(a: Date, b: Date): number {
 }
 
 export function computeCycle(now: Date, nextHalving: Date, lastHalving: Date): CycleInfo {
-  const buyDate = addDays(nextHalving, -WINDOW_DAYS);
+  // The buy date is the *announced* T−500 date when the site has published one
+  // for this cycle. Deriving it from the live halving projection made it slide
+  // with block pace — and jump ~5 days when the height fetch failed — so the
+  // homepage title, the pillar title and the paper position each named a
+  // different day. See PUBLISHED_BUY_POINTS in halvings.ts.
+  const derivedBuyDate = addDays(nextHalving, -WINDOW_DAYS);
+  const buyDate = publishedBuyDate(derivedBuyDate) ?? derivedBuyDate;
   const sellDate = addDays(nextHalving, WINDOW_DAYS);
   let phase: Phase;
   if (now < buyDate) phase = "wait-buy";
@@ -58,7 +64,7 @@ export function computeCycle(now: Date, nextHalving: Date, lastHalving: Date): C
     phase,
     daysUntilBuy: Math.max(0, daysBetween(now, buyDate)),
     daysUntilSell: Math.max(0, daysBetween(now, sellDate)),
-    daysUntilNextCycleBuy: Math.max(0, daysBetween(now, addDays(nextHalving, -WINDOW_DAYS))),
+    daysUntilNextCycleBuy: Math.max(0, daysBetween(now, buyDate)),
     buyProgress,
     sellProgress,
   };

@@ -19,10 +19,13 @@ const now = new Date("2026-11-12T00:00:00.000Z");
 describe("llms date tokens", () => {
   it("derives every value from the live model, not from a literal", () => {
     const values = llmsTokenValues(halving, now);
-    assert.equal(values.BUY_DATE, "November 29, 2026");
+    // The buy date is the *announced* T−500 date, not the one this halving
+    // projection implies (April 12 − 500 = November 29): the paper position was
+    // opened on November 28 and the date is a record. See PUBLISHED_BUY_POINTS.
+    assert.equal(values.BUY_DATE, "November 28, 2026");
     assert.equal(values.HALVING_DATE, "April 12, 2028");
     assert.equal(values.SELL_DATE, "August 25, 2029");
-    assert.equal(values.BUY_DATE_ISO, "2026-11-29");
+    assert.equal(values.BUY_DATE_ISO, "2026-11-28");
     assert.equal(values.SELL_DATE_ISO, "2029-08-25");
     assert.equal(values.SIGNAL_STATUS, "16 days until the buy point");
   });
@@ -31,7 +34,7 @@ describe("llms date tokens", () => {
     for (const name of ["llms.txt", "llms-full.txt"]) {
       const out = renderLlmsText(template(name), halving, now);
       assert.ok(!out.includes("{{"), `${name} still contains a token after rendering`);
-      assert.ok(out.includes("November 29, 2026"), `${name} does not state the rendered buy date`);
+      assert.ok(out.includes("November 28, 2026"), `${name} does not state the rendered buy date`);
       assert.ok(out.includes("August 25, 2029"), `${name} does not state the rendered sell date`);
       assert.ok(
         out.includes("rendered live from Bitcoin's current block height"),

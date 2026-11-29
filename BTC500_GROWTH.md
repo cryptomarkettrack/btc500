@@ -298,3 +298,93 @@ Changes are ready for deployment to Vercel. The git working tree contains only t
 **Change:** `CycleShareCard` (the 1080×1350 PNG behind "Copy cycle card" / "Download PNG") now receives the same `LivePnl` model as the homepage. Once the T−500 buy point has passed it leads with the signed paper profit/loss, return %, position value and day held; the supporting facts become entry price, live BTC mark and the fixed $50,000 investment. Before the buy point it keeps the cycle countdown. If the entry or live mark is missing, it shows an explicit pending state instead of inventing a number.
 
 **Checks:** typecheck, 315 tests, production build, scoped lint and Prettier all pass. Local SSR check showed the card matching the homepage figure (−$261 / −0.52%); live `btc500.net` HTML shows "Current P&L", "Entry · T−500 $59,837" and "BTC now · live mark $59,459". Commit `0dc683f`, Vercel deployment `btc500-1zlzqnrcy-cryptomarkettracks-projects.vercel.app` READY and serving the new markup.
+
+---
+
+## 2026-11-29 — GA4 audit of 1–28 November: the buy date was being served three ways
+
+**Source:** `~/Downloads/Reports_snapshot.csv` (GA4 export, property BTC500, 2026-11-01 → 2026-11-28).
+
+### Baseline
+
+| Metric | Value |
+| ------ | ----- |
+| Active users | 111 |
+| New users | 101 (10 returning) |
+| Average engagement time | 150 s |
+| Event count | 2,057 (18.5 per user) |
+| Sessions by channel | direct 371 · github 38 · t.co 33 · google organic 29 · chatgpt 12 · bing 7 · bitcointalk 7 · facebook 6 · x 3 · ig 1 |
+
+Top landing surfaces by page title:
+
+| Title (as GA recorded it) | Views | Users | Bounce |
+| ------------------------- | ----- | ----- | ------ |
+| Bitcoin Halving Simulator — 500-Day Cycle | 231 | 38 | 21% |
+| BTC500 — The Bitcoin 500-Day Halving Rule | 223 | 43 | 52% |
+| Next Bitcoin Halving 2028: **Buy 28 Nov 2026** | 119 | 27 | 45% |
+| Next Bitcoin Halving 2028: **Buy 29 Nov 2026** | 117 | 39 | 39% |
+| Next Bitcoin Halving 2028: **Window Opened 28 Nov 2026** | 73 | 12 | 32% |
+| BTC500 Time Machine | 63 | 24 | 10% |
+| **November 29, 2026**: 500 Days Before the Next Bitcoin Halving | 39 | 17 | 54% |
+| Next Bitcoin Halving 2028: **Buy 4 Dec 2026** | 37 | 9 | **54%** |
+| **November 28, 2026**: 500 Days Before the Next Bitcoin Halving | 21 | 10 | 55% |
+
+### The finding
+
+Those nine rows are **two URLs**, not nine pages. `/` was served under five different
+titles and `/bitcoin-500-day-cycle` under two, because both headlines were built from
+the live halving projection. The projection is `now + remainingBlocks × 600 s`, so T−500
+slides with block pace — and when the block-height fetch fails it falls back to an
+extrapolation that lands ~5 days later. On 2026-11-29 the live estimate produced
+`2028-04-12` (buy 29 Nov) while the fallback produced `2028-04-17` (buy 4 Dec), and the
+cached homepage HTML was serving the fallback.
+
+The cost is visible in the bounce column: the "Buy 4 Dec 2026" copy had the worst bounce
+of the homepage variants (54%) because the page body said the window had already opened
+on 28 Nov. Three dates for one buy point is also the single number the site exists to
+state — `src/lib/llms-dates.ts` already documents the same drift on 2026-11-12
+("November 28" in `/llms.txt`, "November 29" on two pages, "Nov 30" in the X bio).
+
+### Implemented
+
+- `src/lib/halvings.ts`: `PUBLISHED_BUY_POINTS` — announced T−500 dates are records, not
+  projections. `publishedBuyDate()` / `publishedBuyDateIso()` snap a derived buy date onto
+  the announced one inside a 14-day window (wide enough for any plausible drift inside a
+  cycle, far too narrow to catch the next one). `toCycle()` uses it, so `/halving-dates`,
+  the `.ics` calendar and the timeline agree too.
+- `src/lib/phase.ts`: `computeCycle()` anchors `buyDate` (and `daysUntilNextCycleBuy`) on
+  the announced date. Every consumer inherits it: homepage title/hero/answer, pillar
+  title/lead, `/paper-buy` ledger, `/is-now-the-buy-point`, `/llms.txt` tokens, embed.
+- `/paper-buy` was the sharpest case: it derived its entry date from `computeCycle`, so
+  the public ledger was fetching an entry close for a date that moved. It now records the
+  same 2026-11-28 entry the homepage P&L already used.
+- `src/content/llms.txt`, `src/content/llms-full.txt`, `/about`: corrected the copy that
+  claimed the buy date "moves with block times".
+- `src/lib/published-buy-point.test.ts` (new, 8 tests) pins the three projections the site
+  actually served (Apr 11 / Apr 12 / Apr 17 → all 28 Nov 2026), the next cycle, the
+  historical cycles, the phase on the buy day, and the 14-day tolerance.
+
+**Verified locally** (`vite dev`): `/` → "Next Bitcoin Halving 2028: Window Opened 28 Nov
+2026 | BTC500"; `/bitcoin-500-day-cycle` → "…Entry Was November 28, 2026";
+`/bitcoin-halving-calendar.ics` → `DTSTART;VALUE=DATE:20261128`.
+**Checks:** typecheck, 323 tests, production build, scoped ESLint + Prettier pass.
+
+### Recommended, not implemented (needs owner)
+
+1. **Posting cadence beats everything else in this export.** Day 20 of the window produced
+   23 new users — 21% of the month in one day, from a single X post. t.co is the only
+   channel with real users (27). No code change can substitute for that cadence.
+2. **The "direct" channel is not trustworthy yet:** 371 sessions but only 55 users (6.7
+   sessions each), while `github.com` shows 38 sessions for 1 user. That is not organic
+   direct traffic. Next diagnostic: compare GA4 "Page path and screen class" against
+   "Page title" for the same window and inspect `page_referrer` on direct sessions. One
+   user-visible candidate for the `BTC500 — Bitcoin Halving Countdown & Investment Strategy`
+   row (19 views / 16 users) is a page_view captured before the SPA updated `document.title`;
+   it is not reproducible in local SSR for any route, so it is not being patched blind.
+3. **AI-assistant referral is real:** `chatgpt.com / ai-assistant` brought 9 users (8%) in
+   28 days, ahead of Google organic (4). The dated, quotable facts in `/llms.txt` are now
+   correct again after the copy fix above.
+4. **Retention is ~zero** (10 returning users). Nothing cheap to ship today; the `.ics`
+   calendar is the only recurring hook and it is now internally consistent.
+
+**Not committed or pushed** — the owner asked for no automatic commit/push on this change.

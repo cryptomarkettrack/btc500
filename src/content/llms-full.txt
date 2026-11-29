@@ -19,7 +19,7 @@
 ## Direct Q&A
 
 Q: When is 500 days before the next Bitcoin halving?
-A: The current block-height estimate is {{BUY_DATE}} for an {{HALVING_DATE}} halving. Because the event is triggered at block 1,050,000, both the halving and the buy date move if blocks arrive faster or slower than ten minutes.
+A: The announced buy date is {{BUY_DATE}}, set 500 days before the {{HALVING_DATE}} halving estimate. The halving estimate moves if blocks arrive faster or slower than ten minutes; the announced buy date does not move once published.
 
 Q: What is the Bitcoin 500-day rule?
 A: The Bitcoin 500-day rule is the fixed-window framework behind this page: buy Bitcoin 500 days before each halving and sell it 500 days after. The window spans about 1,000 days and is measured against the daily-close archive, not chosen by curve-fitting past returns.
@@ -114,7 +114,7 @@ The BTC500 strategy is a simple Bitcoin investment approach: buy exactly 500 day
 The next Bitcoin halving is projected for around April 2028, when block height reaches 1,050,000. The exact date depends on Bitcoin's average block time. BTC500 tracks live block height and estimates the countdown automatically.
 
 ### When is 500 days before the next Bitcoin halving?
-The BTC500 buy date is 500 calendar days before the next estimated halving. The current block-height estimate is {{BUY_DATE}} for an {{HALVING_DATE}} halving. Because the event is triggered at block 1,050,000, both the halving and the buy date move if blocks arrive faster or slower than ten minutes. The live date is on https://btc500.net/ and https://btc500.net/halving-dates; the calendar file is https://btc500.net/bitcoin-halving-calendar.ics.
+The BTC500 buy date is 500 calendar days before the next estimated halving: the announced date is {{BUY_DATE}} for an {{HALVING_DATE}} halving estimate. The halving estimate moves if blocks arrive faster or slower than ten minutes; the announced buy date is fixed once published. The live date is on https://btc500.net/ and https://btc500.net/halving-dates; the calendar file is https://btc500.net/bitcoin-halving-calendar.ics.
 
 ### When do you sell Bitcoin after a halving?
 Exactly 500 calendar days after the halving (T+500). The 2024 halving on April 20, 2024 had a BTC500 sell date of September 2, 2025. The current block-height estimate for the next sell date is {{SELL_DATE}}. Full reference: https://btc500.net/when-to-sell-bitcoin-after-halving

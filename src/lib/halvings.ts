@@ -29,6 +29,56 @@ export const INTERVAL_SAMPLE_BLOCKS = 144;
 
 const DAY_MS = 86_400_000;
 
+/**
+ * T−500 buy dates the site has announced publicly.
+ *
+ * A buy date is a projection only until the site publishes it and acts on it —
+ * the public paper position is opened at that date's hourly close (see
+ * src/lib/buy-signal.ts). After that it is a record and must not move.
+ *
+ * It did move. The 2028 halving is re-projected from the live tip on every
+ * request, so T−500 slid with block pace, and a failed height fetch fell back
+ * to an extrapolation that landed ~5 days later. The same buy point was served
+ * as "28 Nov", "29 Nov" and "4 Dec" in the November 2026 GA4 page-title report
+ * (117 / 73 / 37 views, and the "4 Dec" copy had the worst bounce of the three
+ * at 54% because the page body said the window had already opened on 28 Nov).
+ * The announced date wins over the projection.
+ */
+export const PUBLISHED_BUY_POINTS: readonly { buyDate: string; halvingBlock: number }[] = [
+  { buyDate: "2026-11-28", halvingBlock: 1_050_000 },
+];
+
+/**
+ * How far a derived T−500 may sit from an announced one and still describe the
+ * same cycle. Wide enough for any plausible block-pace drift inside one cycle,
+ * far too narrow to catch the next one four years away.
+ */
+const PUBLISHED_BUY_POINT_TOLERANCE_DAYS = 14;
+
+/**
+ * The announced T−500 date for the cycle a derived buy date belongs to, or
+ * null when this cycle has not announced one.
+ */
+export function publishedBuyDate(derived: Date): Date | null {
+  const derivedDay = toIsoDay(derived.getTime());
+  for (const point of PUBLISHED_BUY_POINTS) {
+    const deltaDays = Math.abs((dateToMs(point.buyDate) - dateToMs(derivedDay)) / DAY_MS);
+    if (deltaDays <= PUBLISHED_BUY_POINT_TOLERANCE_DAYS) {
+      return new Date(`${point.buyDate}T00:00:00Z`);
+    }
+  }
+  return null;
+}
+
+/** YYYY-MM-DD form of {@link publishedBuyDate}, for the string-based cycle model. */
+export function publishedBuyDateIso(derivedDay: string): string | null {
+  return (
+    publishedBuyDate(new Date(`${derivedDay.slice(0, 10)}T00:00:00Z`))
+      ?.toISOString()
+      .slice(0, 10) ?? null
+  );
+}
+
 export type HalvingDateKind = "historical" | "estimated";
 export type CycleKind = "historical" | "current" | "future";
 export type PerformanceKind = "realized" | "in-progress" | "projected";
@@ -363,7 +413,9 @@ function toCycle(
   },
   today: string,
 ): HalvingCycle {
-  const tMinus500 = addDays(input.date, -WINDOW_DAYS);
+  // An announced buy date beats the projection: see PUBLISHED_BUY_POINTS.
+  const derivedTMinus500 = addDays(input.date, -WINDOW_DAYS);
+  const tMinus500 = publishedBuyDateIso(derivedTMinus500) ?? derivedTMinus500;
   const tPlus500 = addDays(input.date, WINDOW_DAYS);
   const cycleKind = classifyCycleKind(today, tMinus500, tPlus500);
   return {

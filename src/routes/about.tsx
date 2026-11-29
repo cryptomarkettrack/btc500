@@ -22,7 +22,7 @@ const ABOUT_FAQ = [
   {
     question: "How does BTC500 calculate the buy and sell dates?",
     answer:
-      "A halving happens every 210,000 blocks. BTC500 subtracts 500 calendar days from the estimated next-halving date for the buy date and adds 500 days to a known or estimated halving for the sell date. Both dates are rendered live from block height, so they move as average block time changes.",
+      "A halving happens every 210,000 blocks. BTC500 subtracts 500 calendar days from the estimated next-halving date to get the buy date and adds 500 days to a known or estimated halving for the sell date. The halving estimate is rendered live from block height, so it moves as average block time changes. Once a buy date is published and acted on it is fixed, not re-projected: the paper position is opened on that date.",
   },
   {
     question: "Who is BTC500 for?",
@@ -161,7 +161,9 @@ function AboutPage() {
           estimated next-halving date to get the buy date, and adds 500 calendar days after a known
           or estimated halving to get the sell date. The next-halving date is estimated from live
           block height and average block time; it will move as blocks come in faster or slower than
-          10 minutes.
+          10 minutes. The buy date is fixed once it is published: the paper position is opened on
+          it, so a later halving estimate cannot retroactively move a date the site has already
+          acted on.
         </p>
         <p>
           Historical returns use Bitstamp daily closes. Completed cycles in the simulator are 2012,
