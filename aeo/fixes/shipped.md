@@ -6,10 +6,10 @@ were applied to existing files; no new URL, article or sitemap row was added.
 
 | Date | Fix | Commit / deployment | Prompts retested | Result |
 |---|---|---|---|---|
-| 2026-12-01 | 03 — render real proof figures in server HTML (`ProofBand.tsx`; `CounterRoll.tsx` no longer used) | pending commit | p01, p03, p18 | Local SSR: 4/4, +1,959%, +3,318% in raw HTML (was 0/4, +0%, +0%) |
-| 2026-12-01 | 04 — one buy-date rule across `cycle-faq.ts`, `ArticleDateNotice.tsx`, `llms.txt` | pending commit | p02, p21, p23 | Local SSR: "that published date is fixed" and "the published buy date was fixed when the paper position opened on November 28, 2026" present |
-| 2026-12-01 | 02 — BTC500 vs BTC Cycle Lab comparison section on existing `/articles/btc500-strategy` | pending commit | p11, p15, p16, p20, p03 | Local SSR: section present |
-| 2026-12-01 | 05 — answer-first wording on `/dca` and `/paper-buy` | pending commit | p17, p10 | Local SSR: both exact questions present |
+| 2026-12-01 | 03 — render real proof figures in server HTML (`ProofBand.tsx`; `CounterRoll.tsx` no longer used) | 89092a4 → btc500-3vt3war15-cryptomarkettracks-projects.vercel.app (READY, btc500.net) | p01, p03, p18 | Local SSR: 4/4, +1,959%, +3,318% in raw HTML (was 0/4, +0%, +0%) |
+| 2026-12-01 | 04 — one buy-date rule across `cycle-faq.ts`, `ArticleDateNotice.tsx`, `llms.txt` | 89092a4 → btc500-3vt3war15-cryptomarkettracks-projects.vercel.app (READY, btc500.net) | p02, p21, p23 | Local SSR: "that published date is fixed" and "the published buy date was fixed when the paper position opened on November 28, 2026" present |
+| 2026-12-01 | 02 — BTC500 vs BTC Cycle Lab comparison section on existing `/articles/btc500-strategy` | 89092a4 → btc500-3vt3war15-cryptomarkettracks-projects.vercel.app (READY, btc500.net) | p11, p15, p16, p20, p03 | Local SSR: section present |
+| 2026-12-01 | 05 — answer-first wording on `/dca` and `/paper-buy` | 89092a4 → btc500-3vt3war15-cryptomarkettracks-projects.vercel.app (READY, btc500.net) | p17, p10 | Local SSR: both exact questions present |
 
 Checks: `npm run typecheck` pass; `npm test` 323/323 pass (archive 6 days behind is a
 pre-existing warning); `npm run build` pass; scoped ESLint on all six touched source files

@@ -446,6 +446,6 @@ confirmed all new text and figures in raw HTML. Repo-wide `npm run lint` still h
 pre-existing Prettier errors outside these files. Full evidence: `aeo/fixes/shipped.md`.
 
 **Not done:** outreach (draft 01) was deliberately not sent; no email or post went out.
-**Next:** deploy, then retest the same prompts in 2–4 weeks into `aeo/answers-<date>/` and
+**Deployed:** `89092a4` → Vercel `btc500-3vt3war15-cryptomarkettracks-projects.vercel.app` (READY, aliased to `btc500.net`); live HTML verified. **Next:** retest the same prompts in 2–4 weeks into `aeo/answers-<date>/` and
 compare with `aeo/results.json`. Request re-indexing of dated articles so stale Nov 29/30
 snippets are replaced.
