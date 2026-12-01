@@ -6,7 +6,9 @@ import { simulatorPreviewQuery, signalPriceQuery } from "@/lib/queries";
 import { generateFaqSchema, generateGraphSchema, generatePageHead, SITE_URL } from "@/lib/site";
 
 const PATH = "/is-now-the-buy-point";
-const TODAY = new Date().toISOString().slice(0, 10);
+// Stable publish date; do not fabricate "modified today" — the page's live
+// signal changes daily but its last content edit is tracked by sitemap lastmod.
+const PUBLISHED = "2026-11-26";
 const orgRef = { "@id": `${SITE_URL}/#organization` };
 
 /**
@@ -18,8 +20,7 @@ const pageSchema = generateGraphSchema([
     "@type": "Article",
     headline: BUY_POINT_H1,
     description: BUY_POINT_LEAD,
-    datePublished: TODAY,
-    dateModified: TODAY,
+    datePublished: PUBLISHED,
     author: orgRef,
     publisher: orgRef,
     mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}${PATH}` },
@@ -42,8 +43,7 @@ export const Route = createFileRoute("/is-now-the-buy-point")({
       twitterTitle: "Is Now the Buy Point for Bitcoin? 500-Day Rule Says Yes",
       twitterDescription: BUY_POINT_LEAD,
       ogType: "article",
-      publishedTime: TODAY,
-      modifiedTime: TODAY,
+      publishedTime: PUBLISHED,
       schema: pageSchema,
     }),
   loader: async ({ context }) => {
