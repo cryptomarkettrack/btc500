@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { generatePageHead, generateSpeakableSchema, generateWebPageSchema } from "@/lib/site";
-import { dcaQuery, simulatorQuery } from "@/lib/queries";
+import { dcaQuery, simulatorQuery, untimedDcaQuery } from "@/lib/queries";
 import { RoutePending } from "@/components/route/RoutePending";
 import { RouteDataError, RouteNotFound } from "@/components/route/RouteDataError";
 import { DcaComparisonPage } from "@/components/dca/DcaComparisonPage";
@@ -52,6 +52,7 @@ export const Route = createFileRoute("/dca")({
     await Promise.allSettled([
       context.queryClient.ensureQueryData(simulatorQuery),
       context.queryClient.ensureQueryData(dcaQuery(30, 0)),
+      context.queryClient.ensureQueryData(untimedDcaQuery),
     ]);
   },
   component: DcaComparisonPage,

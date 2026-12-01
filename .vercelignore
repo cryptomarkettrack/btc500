@@ -18,7 +18,6 @@ skills-lock.json
 scripts/search-console/output/
 scripts/analytics/output/
 scripts/bing/output/
-scripts/autonomous/outreach/
 search-console/
 *.log
 .DS_Store

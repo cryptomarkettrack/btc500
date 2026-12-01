@@ -45,8 +45,6 @@ scripts/bing/output/
 *.md
 !BTC500_GROWTH.md
 !AEO.md
-!scripts/autonomous/*.md
-!scripts/autonomous/outreach/*.md
 !.opencode/agents/*.md
 # OpenAEO audit artifacts: the rerun works only if these answers and notes survive.
 !aeo/**
@@ -69,9 +67,3 @@ scripts/bing/output/
 /taste-skill-consistency/
 .env*
 
-# Local automation observability tooling: the dashboard and its data collector
-# are agent-local utilities. The growth cycle sweeps the working tree at 06:00,
-# so keep them untracked to avoid an unreviewed commit. Generated HTML lives in
-# the state dir, outside the repo.
-/scripts/autonomous/automation-monitor.mjs
-/scripts/autonomous/automation-dashboard.mjs

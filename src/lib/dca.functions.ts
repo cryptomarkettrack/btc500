@@ -102,3 +102,46 @@ export const getDcaData = createServerFn({ method: "GET" })
       return { cycles: emptyDcaCycles(data.dcaBuyDays, data.dcaSellDays) };
     }
   });
+
+export interface UntimedDcaServerCycle {
+  label: string;
+  halvingDate: string;
+  buyDate: string;
+  sellDate: string;
+  /** Daily USD close from buyDate (T-500) .. sellDate (T+500) inclusive. */
+  windowPrices: (number | null)[];
+  /** Buy/sell span in days (windowPrices.length - 1). */
+  spanDays: number;
+}
+
+export interface UntimedDcaServerResult {
+  cycles: UntimedDcaServerCycle[];
+}
+
+/** Untimed-DCA baseline across the full T-500 -> T+500 window per completed cycle. */
+export const getUntimedDcaData = createServerFn({ method: "GET" }).handler(
+  async (): Promise<UntimedDcaServerResult> => {
+    try {
+      const { getHistoricalBtcPricesRange } = await import("./historical-price.server");
+      const cycles: UntimedDcaServerCycle[] = [];
+      for (const halving of HALVINGS) {
+        const buyDate = addDays(halving.date, -WINDOW_DAYS);
+        const sellDate = addDays(halving.date, WINDOW_DAYS);
+        const range = await getHistoricalBtcPricesRange(buyDate, sellDate);
+        const series = priceSeries(buyDate, 2 * WINDOW_DAYS, range.data);
+        cycles.push({
+          label: halving.label,
+          halvingDate: halving.date,
+          buyDate,
+          sellDate,
+          windowPrices: series.prices,
+          spanDays: 2 * WINDOW_DAYS,
+        });
+      }
+      return { cycles };
+    } catch (err) {
+      console.error("[dca] failed to build untimed DCA baseline:", err);
+      return { cycles: [] };
+    }
+  },
+);

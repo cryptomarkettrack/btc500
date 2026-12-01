@@ -21,9 +21,9 @@
  *   - both copies are written together, or neither is.
  *
  * Usage:
- *   node scripts/autonomous/refresh-archive.mjs           # fetch + write
- *   node scripts/autonomous/refresh-archive.mjs --check   # staleness only, no network
- *   node scripts/autonomous/refresh-archive.mjs --json    # machine-readable result
+ *   node scripts/refresh-archive.mjs           # fetch + write
+ *   node scripts/refresh-archive.mjs --check   # staleness only, no network
+ *   node scripts/refresh-archive.mjs --json    # machine-readable result
  */
 
 import { existsSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
@@ -31,7 +31,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-export const ROOT = join(HERE, "..", "..");
+export const ROOT = join(HERE, "..");
 export const ARCHIVE_PATHS = [
   join(ROOT, "public", "btc-usd-max.csv"),
   join(ROOT, "btc-usd-max.csv"),

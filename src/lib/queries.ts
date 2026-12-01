@@ -14,7 +14,7 @@ import {
   estimateHalvingInfo,
   type HalvingInfo,
 } from "@/lib/btc.functions";
-import { emptyDcaCycles, getDcaData } from "@/lib/dca.functions";
+import { emptyDcaCycles, getDcaData, getUntimedDcaData } from "@/lib/dca.functions";
 import { unavailableSimulatorResult, getSimulatorData } from "@/lib/simulator.functions";
 import { getSpacingData } from "@/lib/spacing.functions";
 import { emptySpacingReport } from "@/lib/halving-spacing";
@@ -174,3 +174,17 @@ export const dcaQuery = (dcaBuyDays: number, dcaSellDays: number) =>
     staleTime: HOUR,
     refetchInterval: HOUR,
   });
+
+export const untimedDcaQuery = queryOptions({
+  queryKey: ["dca", "untimed", 500],
+  queryFn: async () => {
+    try {
+      return await getUntimedDcaData();
+    } catch (err) {
+      console.error("[dca] untimed query failed:", err);
+      return { cycles: [] };
+    }
+  },
+  staleTime: HOUR,
+  refetchInterval: HOUR,
+});

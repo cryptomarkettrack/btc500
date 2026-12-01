@@ -1,9 +1,11 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { DollarSign, Bitcoin, BarChart3, ArrowRight, CalendarDays, Calculator } from "lucide-react";
 import { formatUsd } from "@/lib/format";
 import { AnswerSection } from "@/components/aeo/AnswerSection";
-import { dcaQuery, simulatorQuery } from "@/lib/queries";
+import { dcaQuery, simulatorQuery, untimedDcaQuery } from "@/lib/queries";
+import { computeUntimedDcaCycle, computeUntimedDcaTotals } from "@/lib/dca-untimed";
 import { buildCycleComparisons, computeDcaTotals } from "@/lib/dca-compare";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -46,6 +48,7 @@ export function DcaComparisonPage() {
     dcaQuery(committed.buyDays, committed.sellDays),
   );
   const { data: simData } = useSuspenseQuery(simulatorQuery);
+  const { data: untimedData } = useSuspenseQuery(untimedDcaQuery);
 
   const handleCalculate = useCallback(() => {
     setCommitted({
@@ -68,6 +71,18 @@ export function DcaComparisonPage() {
   // Summary stats
   const lumpSumWins = comparisons.filter((c) => c.winner === "lump-sum").length;
   const dcaWins = comparisons.filter((c) => c.winner === "dca").length;
+  const untimedResults = useMemo(
+    () =>
+      untimedData.cycles.map((c, i) =>
+        computeUntimedDcaCycle(
+          { label: c.label, windowPrices: c.windowPrices, spanDays: c.spanDays },
+          simData.cycles[i]?.buyPrice ?? null,
+          investmentAmount,
+        ),
+      ),
+    [untimedData, simData, investmentAmount],
+  );
+  const untimedTotals = useMemo(() => computeUntimedDcaTotals(untimedResults), [untimedResults]);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -108,6 +123,88 @@ export function DcaComparisonPage() {
             }
             detail={`Neither wins in general: if price falls after the signal a spread buys cheaper, and if it rises the lump sum wins. Use this BTC500 comparison when you want that exact trade-off on dated historical prices. Lump sum led in ${lumpSumWins} of ${comparisons.length} windows and DCA led in ${dcaWins}. ${investmentAmount > 0 ? "The same amount and the same dated windows are used in both columns." : ""} Four completed windows is a small sample; fees, taxes and slippage are excluded, and past performance does not guarantee future results.`}
           />
+
+          {/* Contest: don't hide motives — say plainly where BTC500 is not better. */}
+          <section
+            aria-label="Where BTC500 is not better"
+            className="mx-auto mt-4 w-full max-w-2xl rounded-2xl border border-border/60 bg-card p-5 text-sm text-muted-foreground"
+          >
+            <h2 className="mb-2 text-base font-semibold text-foreground">Where BTC500 is not better</h2>
+            <ul className="list-disc space-y-1.5 pl-5 leading-relaxed">
+              <li>
+                <strong className="font-semibold text-foreground">No edge in every window.</strong>{" "}
+                Lump sum led in {lumpSumWins} of {comparisons.length} windows and DCA led in {dcaWins};
+                neither wins in general. Four completed windows is a small sample; fees, taxes and
+                slippage are excluded; past performance does not guarantee future results; not financial advice.
+              </li>
+              <li>
+                <strong className="font-semibold text-foreground">This page is not the timing test.</strong>{" "}
+                These columns compare lump sum vs spreading{" "}
+                <em>inside</em> the BTC500 buy/sell window; "DCA" here means spreading across {dcaBuyDays} buy
+                days, not untimed dollar-cost averaging. We do not claim BTC500 timing beats untimed DCA on
+                this page — BTC500 timing vs buy-and-hold on the same dated prices is shown on{" "}
+                <Link to="/bitcoin-500-day-cycle" className="underline hover:text-foreground">
+                  the BTC500 cycle page
+                </Link>
+                , and you can reproduce every number on your own amount in{" "}
+                <Link to="/simulator" className="underline hover:text-foreground">
+                  the simulator
+                </Link>
+                .
+              </li>
+              <li>
+                <strong className="font-semibold text-foreground">500 is not always the best spacing.</strong>{" "}
+                We test 400/500/600-day spacing on our own archive rather than assert 500 always wins — see{" "}
+                <Link to="/halving-spacing" className="underline hover:text-foreground">
+                  halving spacing
+                </Link>
+                .
+              </li>
+            </ul>
+          </section>
+
+          {/* Contest: BTC500 timing vs UNTIMED dollar-cost averaging (no timing), same total invested. */}
+          <section
+            aria-label="BTC500 timing vs untimed DCA"
+            className="mx-auto mt-4 w-full max-w-2xl rounded-2xl border border-border/60 bg-card p-5 text-sm text-muted-foreground"
+          >
+            <h2 className="mb-2 text-base font-semibold text-foreground">
+              BTC500 timing vs untimed DCA
+            </h2>
+            <p className="leading-relaxed">
+              The section above spreads entry/exit <em>inside</em> the BTC500 window. This section compares{" "}
+              <strong className="font-semibold text-foreground">BTC500 timing itself</strong> (lump sum at T-500, sell at T+500){" "}
+              against <strong className="font-semibold text-foreground">untimed DCA</strong>: same total invested, buying{" "}
+              <em>every day</em> across T-500→T+499 with no halving timing, selling at T+500. Same dated daily closes;
+              no fees, taxes or slippage.
+            </p>
+            {untimedTotals.scoredWindows > 0 ? (
+              <p className="mt-2 leading-relaxed text-foreground">
+                Across <strong>{untimedTotals.scoredWindows}</strong> completed, fully-priced windows on the same{" "}
+                {formatUsd(investmentAmount)}: BTC500 timing finished at{" "}
+                <strong className="font-semibold">{formatUsd(untimedTotals.ruleTotalReturn ?? 0)}</strong> profit vs untimed DCA{" "}
+                <strong className="font-semibold">{formatUsd(untimedTotals.dcaTotalReturn ?? 0)}</strong>. BTC500 timing led in{" "}
+                {untimedTotals.ruleBetterCount}; untimed DCA led in {untimedTotals.dcaBetterCount}; tie{" "}
+                {untimedTotals.tieCount}.
+              </p>
+            ) : (
+              <p className="mt-2 leading-relaxed">
+                No fully-priced completed window is available for this amount; nothing is invented.
+              </p>
+            )}
+            <ul className="mt-2 list-disc space-y-1.5 pl-5 leading-relaxed">
+              <li>
+                <strong className="font-semibold text-foreground">Where BTC500 is not better:</strong> untimed DCA led in{" "}
+                {untimedTotals.dcaBetterCount} of {untimedTotals.scoredWindows} scored windows. Four completed windows is a
+                small sample; past performance does not guarantee future results; not financial advice.
+              </li>
+              <li>
+                Missing days are disclosed (<span className="font-mono">daysUsed</span> of{" "}
+                <span className="font-mono">daysAvailable</span>), never treated as 0; a window yields no number if the T+500
+                sell price or every buy day is missing; same total invested; results require a complete T+500 close.
+              </li>
+            </ul>
+          </section>
 
           {/* Controls */}
           <div className="mx-auto grid w-full max-w-2xl gap-4 sm:grid-cols-3">

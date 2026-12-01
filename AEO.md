@@ -2,9 +2,8 @@
 
 Adaptation of Granola's answer-engine-optimization (AEO) playbook to BTC500.
 This is the operating spec for growing by **search that answers**, not by
-publishing more pages. It is deliberately compatible with the current growth
-freeze in `scripts/autonomous/GROWTH_PROMPT.md`: the loop measures and diagnoses,
-and it fixes **existing** surfaces first. It adds no URL and changes no page copy.
+publishing more pages. The loop measures and diagnoses, fixes **existing**
+surfaces first, and any page change needs a named gap diagnosis.
 
 Owner directive: 2026-11-23 — "implement the same pattern to be able to grow by
 search in AEO."
@@ -161,10 +160,7 @@ observation, each miss has a named next action, and the scorecard is trended.
 
 ---
 
-## 7. Guardrails while the growth freeze stands
-
-The freeze in `scripts/autonomous/GROWTH_PROMPT.md` (indexed 1/22; no new URL
-until `indexed` ≥ 2 or 2026-12-02) is respected by this loop:
+## 7. Guardrails
 
 - No new route, article, sitemap row or page copy was added for AEO.
 - "Fix existing pages first" means repairing the owning surface named in the
