@@ -89,7 +89,7 @@ export function DcaComparisonPage() {
           </header>
 
           <AnswerSection
-            question="Is DCA better than buying at the BTC500 buy date?"
+            question="Which is better for the 500-day rule: lump sum or DCA?"
             answer={
               totals.lumpSumTotalReturn !== null && totals.dcaTotalReturn !== null ? (
                 <>
@@ -106,7 +106,7 @@ export function DcaComparisonPage() {
                 </>
               )
             }
-            detail={`Lump sum led in ${lumpSumWins} of ${comparisons.length} windows and DCA led in ${dcaWins}. ${investmentAmount > 0 ? "The same amount and the same dated windows are used in both columns." : ""} Four completed windows is a small sample; fees, taxes and slippage are excluded, and past performance does not guarantee future results.`}
+            detail={`Neither wins in general: if price falls after the signal a spread buys cheaper, and if it rises the lump sum wins. Use this BTC500 comparison when you want that exact trade-off on dated historical prices. Lump sum led in ${lumpSumWins} of ${comparisons.length} windows and DCA led in ${dcaWins}. ${investmentAmount > 0 ? "The same amount and the same dated windows are used in both columns." : ""} Four completed windows is a small sample; fees, taxes and slippage are excluded, and past performance does not guarantee future results.`}
           />
 
           {/* Controls */}

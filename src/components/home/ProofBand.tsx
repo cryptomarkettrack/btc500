@@ -1,5 +1,4 @@
 import { Info } from "lucide-react";
-import { CounterRoll } from "@/components/home/CounterRoll";
 
 interface ProofBandProps {
   totalCompleted: number;
@@ -9,8 +8,9 @@ interface ProofBandProps {
 }
 
 /**
- * "The record" — the archive's completed windows, as proof figures that roll
- * once when the row comes on screen (the counter-rolls moment).
+ * "The record" — the archive's completed windows as proof figures. The real
+ * numbers are rendered in the server HTML: answer engines read raw HTML and
+ * would otherwise see the animation's initial zeros as our record.
  */
 export function ProofBand({ totalCompleted, profitable, avgReturn, bestReturn }: ProofBandProps) {
   return (
@@ -43,7 +43,7 @@ export function ProofBand({ totalCompleted, profitable, avgReturn, bestReturn }:
             <div className="font-data text-3xl font-semibold tracking-tight text-primary sm:text-4xl">
               {totalCompleted > 0 ? (
                 <>
-                  <CounterRoll value={profitable} />
+                  {profitable}
                   <span className="text-muted-foreground">/{totalCompleted}</span>
                 </>
               ) : (
@@ -56,16 +56,9 @@ export function ProofBand({ totalCompleted, profitable, avgReturn, bestReturn }:
           </div>
           <div className="border-t border-white/10 pt-4">
             <div className="font-data text-3xl font-semibold tracking-tight text-primary sm:text-4xl">
-              {avgReturn !== null ? (
-                <CounterRoll
-                  value={avgReturn}
-                  decimals={0}
-                  prefix={avgReturn > 0 ? "+" : ""}
-                  suffix="%"
-                />
-              ) : (
-                "—"
-              )}
+              {avgReturn !== null
+                ? `${avgReturn > 0 ? "+" : ""}${Math.round(avgReturn).toLocaleString("en-US")}%`
+                : "—"}
             </div>
             <div className="font-data mt-2 text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
               Avg return per cycle
@@ -73,16 +66,9 @@ export function ProofBand({ totalCompleted, profitable, avgReturn, bestReturn }:
           </div>
           <div className="border-t border-white/10 pt-4">
             <div className="font-data text-3xl font-semibold tracking-tight text-primary sm:text-4xl">
-              {bestReturn !== null ? (
-                <CounterRoll
-                  value={bestReturn}
-                  decimals={0}
-                  prefix={bestReturn > 0 ? "+" : ""}
-                  suffix="%"
-                />
-              ) : (
-                "—"
-              )}
+              {bestReturn !== null
+                ? `${bestReturn > 0 ? "+" : ""}${Math.round(bestReturn).toLocaleString("en-US")}%`
+                : "—"}
             </div>
             <div className="font-data mt-2 text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
               Best completed window

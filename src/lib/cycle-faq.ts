@@ -12,7 +12,7 @@ export const CYCLE_FAQ = [
   {
     question: "When is 500 days before the next Bitcoin halving?",
     answer:
-      "T-500 is the calendar day 500 days before the next estimated Bitcoin halving. Because the halving is triggered at a block height (the next one is 1,050,000), that date moves if blocks arrive faster or slower than ten minutes. BTC500 shows the live T-500 date on this page and on the homepage countdown.",
+      "T-500 is the calendar day 500 days before the next estimated Bitcoin halving. The halving is triggered at a block height (the next one is 1,050,000), so the estimate moves if blocks arrive faster or slower than ten minutes; once BTC500 publishes a buy date and opens the paper position on it, that published date is fixed. BTC500 shows the live estimate on this page and on the homepage countdown.",
   },
   {
     question: "What happens 500 days before a Bitcoin halving?",

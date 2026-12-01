@@ -1,0 +1,30 @@
+{
+  "brand": "BTC500",
+  "aliases": ["BTC 500", "btc500.net", "Bitcoin 500-day rule"],
+  "domain": "btc500.net",
+  "sells": "free Bitcoin halving-cycle countdown, backtesting and research tools",
+  "description": "BTC500 is a free educational site with live Bitcoin halving countdowns, a 500-day-cycle backtesting simulator, a public paper-trade record, and market-data dashboards. It publishes the 500-day rule: buy 500 days before each halving and sell 500 days after.",
+  "buyers": "retail Bitcoin investors and crypto researchers who want dated, data-backed halving-cycle research and tools they can verify",
+  "market": "US",
+  "devtool": false,
+  "docs": "https://btc500.net/llms.txt",
+  "audiences": [
+    {
+      "title": "Retail Bitcoin investors",
+      "blurb": "people deciding when to buy and sell around the halving who want a dated rule instead of indicators"
+    },
+    {
+      "title": "Crypto researchers and analysts",
+      "blurb": "people who want reproducible historical cycle data, a simulator and a public paper-trade record they can cite"
+    }
+  ],
+  "not_confused_with": [],
+  "competitors": {
+    "BTC Cycle Lab": { "domain": "btccyclelab.com" },
+    "CoinGlass": { "domain": "coinglass.com" },
+    "Galaxy Research": { "domain": "galaxy.com", "aliases": ["Galaxy Digital"] },
+    "VanEck": { "domain": "vaneck.com" },
+    "CoinDesk": { "domain": "coindesk.com" },
+    "Pantera Capital": { "domain": "panteracapital.com" }
+  }
+}

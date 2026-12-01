@@ -61,8 +61,9 @@ export function ArticleDateNotice({ pathname }: { pathname: string }) {
           on the live model that is <strong className="text-foreground">{buyLabel}</strong> (
           {buyTiming}), with the halving projected for {halvingLabel} at block{" "}
           {halving.nextHalvingBlock.toLocaleString("en-US")}. Earlier notes used an April 13, 2028
-          projection, which put the buy date on November 30, 2026; both come from block 1,050,000,
-          so the calendar day moves with block height.
+          projection, which put the estimated buy date on November 30, 2026; both come from block
+          1,050,000. The estimate moved with block times, but the published buy date was fixed when
+          the paper position opened on November 28, 2026.
         </p>
         <p className="shrink-0 text-xs">
           <Link to="/halving-dates" className="font-semibold text-primary hover:underline">

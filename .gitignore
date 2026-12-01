@@ -48,6 +48,8 @@ scripts/bing/output/
 !scripts/autonomous/*.md
 !scripts/autonomous/outreach/*.md
 !.opencode/agents/*.md
+# OpenAEO audit artifacts: the rerun works only if these answers and notes survive.
+!aeo/**
 # Root-level scratch directory only. Without the leading slash this pattern
 # also matched scripts/search-console/, which silently excluded the Search
 # Console tooling from every commit.
@@ -58,6 +60,8 @@ scripts/bing/output/
 # must never enter the repository or a deploy. skills-lock.json stays tracked
 # as the manifest of what is installed.
 /.agents/
+# The OpenAEO skill is local tooling too; its audit output lives in /aeo/.
+/.opencode/skills/openaeo/
 
 # Scratch state written by the taste-skill scripts: the deal history, the
 # chrome profile used by the checker and the screenshots it takes.

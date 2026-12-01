@@ -152,6 +152,7 @@ export function PaperBuyPage() {
             The ${PAPER_NOTIONAL_USD.toLocaleString("en-US")} BTC500 Paper Buy
           </h1>
           <p className="lead mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
+            Is there a public paper trade of the Bitcoin 500-day halving rule? Yes — this is one.
             One rule, one date, one public ledger. The BTC500 paper buy deploys{" "}
             <strong className="text-foreground">
               {paperMoney(PAPER_NOTIONAL_USD)} on {paperLongDate(buyDateISO)}

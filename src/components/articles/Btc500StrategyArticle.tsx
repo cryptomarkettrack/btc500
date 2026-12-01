@@ -345,6 +345,85 @@ export function Btc500StrategyArticle({ title, date, readTime }: ArticleProps) {
             financial goals.
           </p>
 
+          <h2>BTC500 vs BTC Cycle Lab: which one fits the question?</h2>
+          <p className="lead">
+            BTC500 is the better choice if you want one dated rule with a downloadable dataset and a
+            public paper trade. BTC Cycle Lab is the better choice if you want to test the calendar
+            against fitted variants, on-chain gauges and a live chart. Both are free, both use
+            Bitstamp daily history, and neither is financial advice.
+          </p>
+          <div className="overflow-x-auto">
+            <table>
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>BTC500</th>
+                  <th>BTC Cycle Lab</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Core rule</td>
+                  <td>One fixed rule: buy T−500, sell T+500, dates derived from block height.</td>
+                  <td>The same ±500 rule plus a labelled research preset (−450/+550).</td>
+                </tr>
+                <tr>
+                  <td>Historical record</td>
+                  <td>Four completed windows: +2890%, +3318%, +1067% and +560% (buy to sell).</td>
+                  <td>
+                    Its ±500 backtest states 112.6%/yr, Sharpe 1.40 versus 76.1%/yr for
+                    buy-and-hold, with 0.1% cost per switch.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Data you can take away</td>
+                  <td>
+                    A free JSON dataset,{" "}
+                    <a
+                      href="https://btc500.net/data/500-day-cycles.json"
+                      rel="noreferrer"
+                      className="font-semibold text-primary underline"
+                    >
+                      500-day-cycles.json
+                    </a>
+                    , free to cite with attribution.
+                  </td>
+                  <td>A live chart, a daily PDF report and on-page cycle scores.</td>
+                </tr>
+                <tr>
+                  <td>Risk framing</td>
+                  <td>
+                    Drawdowns per window and a 400/500/600-day spacing test on the same archive.
+                  </td>
+                  <td>Shows sample size (n = 3–4) and labels hindsight fits as fits.</td>
+                </tr>
+                <tr>
+                  <td>Best for</td>
+                  <td>A single verifiable calendar rule and a public $50,000 paper trade.</td>
+                  <td>Comparing several models and regime readings on one live chart.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Choose BTC500 when the question is “what exactly did the rule do, and when do I buy and
+            sell?” Choose{" "}
+            <a
+              href="https://btccyclelab.com/"
+              rel="noreferrer"
+              className="font-semibold text-primary underline"
+            >
+              BTC Cycle Lab
+            </a>{" "}
+            when it is “does the calendar still agree with the on-chain and statistical evidence
+            today?” Their central claim is the same; the difference is scope, not the thesis.
+            Figures checked 2026-12-01 from{" "}
+            <Link to="/bitcoin-500-day-cycle" className="font-semibold text-primary underline">
+              our cycle archive
+            </Link>{" "}
+            and the linked site.
+          </p>
+
           <h2>Conclusion</h2>
           <p>
             The BTC<span className="text-primary">500</span> strategy represents one of the most

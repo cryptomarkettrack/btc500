@@ -419,3 +419,33 @@ Diff: `src/components/paper/PaperBuyPage.tsx` only.
 
 **Next:** deploy and watch that the two pages render the same entry price and mark while
 the window is open; the divergence cannot recur without a second entry source being added.
+
+---
+
+## 2026-12-01 — OpenAEO audit: fix the surfaces AI already reads
+
+**Why:** the first OpenAEO audit (`aeo/report.md`) found BTC500 recommended in 5 of 24
+buyer questions, and found two site-side defects that turn our own proof into a wrong fact
+for crawlers: the homepage proof band rendered `0/4`, `+0%` and `+0%` in raw HTML while the
+counter animation waited for JavaScript, and the buy-date rule was stated inconsistently
+across the homepage FAQ, the article date notice and `/llms.txt`.
+
+**Changes (existing files only, no new URL):**
+- `src/components/home/ProofBand.tsx` — render the real figures in server HTML (`4/4`,
+  `+1,959%`, `+3,318%`); `CounterRoll` is no longer used.
+- `src/lib/cycle-faq.ts` and `src/components/articles/ArticleDateNotice.tsx` — one rule:
+  the halving *estimate* moves with block times; the published buy date is fixed when the
+  paper position opens (Nov 28, 2026). `/llms.txt` already said this.
+- `src/components/articles/Btc500StrategyArticle.tsx` — honest BTC500 vs BTC Cycle Lab
+  comparison section, with both sites' real numbers and source links.
+- `src/components/dca/DcaComparisonPage.tsx` and `src/components/paper/PaperBuyPage.tsx`
+  — answer-first wording for the two questions AI already cited these pages for.
+
+**Checks:** typecheck, 323 tests, production build and scoped ESLint pass. Local SSR curl
+confirmed all new text and figures in raw HTML. Repo-wide `npm run lint` still has 540
+pre-existing Prettier errors outside these files. Full evidence: `aeo/fixes/shipped.md`.
+
+**Not done:** outreach (draft 01) was deliberately not sent; no email or post went out.
+**Next:** deploy, then retest the same prompts in 2–4 weeks into `aeo/answers-<date>/` and
+compare with `aeo/results.json`. Request re-indexing of dated articles so stale Nov 29/30
+snippets are replaced.
