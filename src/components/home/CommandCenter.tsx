@@ -79,7 +79,7 @@ export function CommandCenter({
             <Activity className="h-4 w-4" style={{ color: accent }} />
           </span>
           <div>
-            <div className="font-data text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            <div className="font-data text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
               btc500 / command center
             </div>
             <div className="text-sm font-semibold text-foreground">
@@ -160,7 +160,7 @@ export function CommandCenter({
           <div className="mt-5 rounded-xl border border-white/10 px-4 py-3">
             <div className="flex items-center gap-2">
               <Layers className="h-3.5 w-3.5 text-muted-foreground" />
-              <span className="font-data text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+              <span className="font-data text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                 Block progress
               </span>
             </div>
@@ -171,12 +171,12 @@ export function CommandCenter({
                 aria-label="Block progress toward next halving"
               />
             </div>
-            <div className="font-data mt-2 flex justify-between text-[11px] text-muted-foreground">
+            <div className="font-data mt-2 flex justify-between text-xs text-muted-foreground">
               <span>{height.toLocaleString()}</span>
               <span>{blocksRemaining.toLocaleString()} left</span>
               <span>{nextHalvingBlock.toLocaleString()}</span>
             </div>
-            <div className="font-data mt-1 text-[10px] text-muted-foreground">
+            <div className="font-data mt-1 text-xs text-muted-foreground">
               {formatUtc(cycle.nextHalving)} · last halving block{" "}
               {lastHalvingBlock.toLocaleString()}
             </div>
@@ -222,7 +222,7 @@ function MiniStat({
 }) {
   return (
     <div className="rounded-xl border border-white/10 px-3 py-2.5">
-      <dt className="font-data flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+      <dt className="font-data flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
         <Icon className="h-3 w-3" />
         {label}
       </dt>

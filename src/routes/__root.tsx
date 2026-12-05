@@ -33,6 +33,9 @@ import {
   SOCIAL_PROFILES,
   LOGO_URL,
   CONTACT_EMAIL,
+  AUTHOR_NAME,
+  AUTHOR_JOB_TITLE,
+  ROBOTS_INDEX_FOLLOW,
 } from "@/lib/site";
 
 const websiteSchema = {
@@ -84,6 +87,23 @@ const organizationSchema = {
     contactType: "customer support",
     availableLanguage: "English",
   },
+};
+
+// The named person responsible for the site's content, declared once for the
+// whole graph. Previously only /about defined #author, so every other page's
+// Organization pointed at a Person that did not exist on that page. Defining it
+// here (and referencing it with @id elsewhere) gives Google and answer engines
+// one consistent author entity to attach to the content.
+const authorSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": `${SITE_URL}/#author`,
+  name: AUTHOR_NAME,
+  jobTitle: AUTHOR_JOB_TITLE,
+  email: CONTACT_EMAIL,
+  url: `${SITE_URL}/about#author`,
+  worksFor: { "@id": `${SITE_URL}/#organization` },
+  knowsAbout: ["Bitcoin halving cycles", "Bitcoin market data", "Historical backtesting"],
 };
 
 const webAppSchema = {
@@ -216,11 +236,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "publisher", content: SITE_NAME },
       {
         name: "robots",
-        content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        content: ROBOTS_INDEX_FOLLOW,
       },
       {
         name: "googlebot",
-        content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        content: ROBOTS_INDEX_FOLLOW,
       },
       { name: "theme-color", content: "#F7931A" },
       { name: "color-scheme", content: "dark light" },
@@ -262,6 +282,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // previous `scripts: [...]` array was emitted into the void on every page.
       { "script:ld+json": websiteSchema },
       { "script:ld+json": organizationSchema },
+      { "script:ld+json": authorSchema },
       { "script:ld+json": webAppSchema },
     ],
     links: [
@@ -300,6 +321,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/favicon.ico", sizes: "any" },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      // Warm the connections GA4 needs at first paint. The gtag bootstrap
+      // injects www.googletagmanager.com at runtime; without these the browser
+      // pays for DNS + TLS after hydration, which the 2026-12-05 audit flagged.
+      { rel: "preconnect", href: "https://www.googletagmanager.com", crossOrigin: "anonymous" },
+      { rel: "preconnect", href: "https://www.google-analytics.com", crossOrigin: "anonymous" },
+      { rel: "dns-prefetch", href: "https://www.googletagmanager.com" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
       { rel: "manifest", href: "/manifest.json" },
       { rel: "sitemap", type: "application/xml", href: "/sitemap.xml" },

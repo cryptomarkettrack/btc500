@@ -46,19 +46,11 @@ const aboutSchema = [
   generateFaqSchema(ABOUT_FAQ),
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": `${SITE_URL}/#author`,
-    name: AUTHOR_NAME,
-    jobTitle: AUTHOR_JOB_TITLE,
-    worksFor: { "@id": `${SITE_URL}/#organization` },
-    url: `${SITE_URL}/about`,
-  },
-  {
-    "@context": "https://schema.org",
     "@type": "AboutPage",
     name: "About BTC500",
     url: `${SITE_URL}/about`,
     description: "Who built BTC500, how the strategy works, and which data sources the tools use.",
+    mainEntity: { "@id": `${SITE_URL}/#author` },
   },
   {
     "@context": "https://schema.org",
@@ -110,7 +102,7 @@ export const Route = createFileRoute("/about")({
 
 function AboutPage() {
   return (
-    <LegalPage title="About BTC500" updated="August 13, 2026">
+    <LegalPage title="About BTC500" updated="December 5, 2026">
       <p id="about-lead" className="lead text-base text-foreground">
         BTC500 is a free Bitcoin halving countdown and research site built around one rule: buy
         Bitcoin 500 days before each halving and sell 500 days after. It is educational software,
@@ -214,6 +206,30 @@ function AboutPage() {
         </dl>
       </section>
 
+      <section id="author">
+        <h2>Who writes BTC500</h2>
+        <p>
+          <strong>{AUTHOR_NAME}</strong> — {AUTHOR_JOB_TITLE}. He is responsible for the
+          methodology, the data pipeline and the published analysis, and he answers corrections
+          personally. Articles that carry a byline are reviewed by him before publication.
+        </p>
+        <p>
+          The standards this site follows — primary sources, computed figures, review dates, and
+          corrections — are published in the{" "}
+          <Link to="/editorial-policy">editorial policy</Link>.
+        </p>
+      </section>
+
+      <section>
+        <h2>Editorial standards</h2>
+        <p>
+          BTC500 is free, carries no sponsored posts or affiliate links, and separates historical
+          data from opinion. Every page shows when it was last reviewed; corrections are published
+          on the page and the review date is updated. The full policy, including how automation is
+          used, is in the <Link to="/editorial-policy">editorial policy</Link>.
+        </p>
+      </section>
+
       <section>
         <h2>Contact</h2>
         <p>
@@ -221,7 +237,8 @@ function AboutPage() {
           {AUTHOR_JOB_TITLE}. Corrections: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
         <p>
-          Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Follow{" "}
+          Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, or use the{" "}
+          <Link to="/contact">contact page</Link>. Follow{" "}
           <a href="https://x.com/btc500halving" rel="noopener noreferrer me">
             @btc500halving
           </a>{" "}

@@ -38,6 +38,16 @@ describe("buildHomeSnippet", () => {
     });
     assert.ok(snippet.title.length <= 60, `title is ${snippet.title.length}`);
     assert.ok(snippet.description.length <= 165, `description is ${snippet.description.length}`);
+
+    // The after-buy-point title is the one the live homepage serves today; it
+    // was 61 chars and got flagged by the 2026-12-05 SEO audit.
+    const open = buildHomeSnippet({
+      halvingISO: HALVING,
+      buyDateISO: BUY,
+      nowISO: "2026-11-29T12:00:00.000Z",
+    });
+    assert.ok(open.title.length <= 60, `title is ${open.title.length}`);
+    assert.ok(open.description.length <= 165, `description is ${open.description.length}`);
   });
 
   it("takes the year and month from the date passed in, never from a literal", () => {
@@ -62,7 +72,7 @@ describe("buildHomeSnippet", () => {
 
     assert.equal(onTheDay.phase, "after");
     assert.ok(!onTheDay.title.includes("Buy 29 Nov 2026"));
-    assert.ok(onTheDay.title.includes("Window Opened 29 Nov 2026"));
+    assert.ok(onTheDay.title.includes("Buy Window Opened 29 Nov"));
     assert.ok(onTheDay.description.includes("opened 29 November 2026"));
   });
 

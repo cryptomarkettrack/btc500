@@ -55,7 +55,7 @@ export function DataTape({
       aria-label="Live Bitcoin market and network data"
       className="border-y border-white/10 bg-[var(--panel)]"
     >
-      <div className="font-data mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-2 px-6 py-3 text-[10px] font-medium uppercase tracking-[0.14em] whitespace-nowrap">
+      <div className="font-data mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-2 px-6 py-3 text-xs font-medium uppercase tracking-[0.14em] whitespace-nowrap">
         <TapeStat label="BTC / USD" value={price !== null ? formatUsd(price) : "—"} accent />
         <TapeStat label="Next halving" value={halvingLabel} />
         <TapeStat label="Block height" value={height.toLocaleString("en-US")} />

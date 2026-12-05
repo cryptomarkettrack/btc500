@@ -24,7 +24,7 @@ export function LedgerCalculator({ cycle }: LedgerCalculatorProps) {
   return (
     <div className="grid overflow-hidden rounded-2xl border border-white/10 bg-[var(--panel)] lg:grid-cols-2">
       <div className="p-8 sm:p-10">
-        <p className="font-data text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
+        <p className="font-data text-xs font-semibold uppercase tracking-[0.18em] text-primary">
           04 / Put a number on it
         </p>
         <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
@@ -47,7 +47,7 @@ export function LedgerCalculator({ cycle }: LedgerCalculatorProps) {
       <div className="border-l border-white/10 bg-white/[0.02] p-8 sm:p-10">
         <label
           htmlFor="home-ledger-amount"
-          className="font-data text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground"
+          className="font-data text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground"
         >
           Hypothetical starting amount
         </label>
@@ -69,7 +69,7 @@ export function LedgerCalculator({ cycle }: LedgerCalculatorProps) {
         </div>
 
         <div className="mt-6 border-t border-white/10 pt-5">
-          <p className="font-data text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+          <p className="font-data text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
             Illustrative result{cycle ? ` · ${cycle.label} window` : ""}
           </p>
           <p className="font-data mt-2 text-4xl font-semibold tracking-tight text-primary sm:text-5xl">

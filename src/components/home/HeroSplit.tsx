@@ -5,7 +5,7 @@ import { BuyPointCountdown } from "@/components/signal/BuyPointCountdown";
 import { trackCta } from "@/lib/analytics";
 import { formatUsd } from "@/lib/format";
 import type { HomeAnswer } from "@/lib/home-answer";
-import type { CycleInfo } from "@/lib/phase";
+import { daysBetween, type CycleInfo } from "@/lib/phase";
 import type { LivePnl } from "@/lib/live-pnl";
 import { BUY_POINT_LABEL } from "@/lib/buy-signal";
 
@@ -311,6 +311,7 @@ export function HeroSplit({
                 price={price}
                 daysLeft={buyDays}
                 daysUntilSell={sellDays}
+                daysSinceBuy={Math.max(0, daysBetween(cycle.buyDate, cycle.now))}
                 buyDateLabel={formatDay(cycle.buyDate)}
                 phase={cycle.phase}
                 compact

@@ -1,6 +1,6 @@
 import { Instagram, Mail, Rss } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { SITE_URL } from "@/lib/site";
+import { AUTHOR_JOB_TITLE, AUTHOR_NAME, SITE_URL } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -16,7 +16,25 @@ export function Footer() {
               Bitcoin 500-day cycle tools. Track performance from 500 days before each halving
               through 500 days after.
             </p>
-            <p className="font-data mt-4 text-[11px] text-muted-foreground">
+            {/* Named authorship in the footer: a visible E-E-A-T signal on every
+                page, linked to the Person entity and the editorial policy. */}
+            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+              Written and reviewed by{" "}
+              <Link to="/about" hash="author" rel="author" className="text-foreground underline decoration-primary/40 underline-offset-2 hover:decoration-primary">
+                {AUTHOR_NAME}
+              </Link>
+              , {AUTHOR_JOB_TITLE}.
+            </p>
+            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+              <Link to="/editorial-policy" className="link-draw">
+                Editorial policy
+              </Link>
+              {" · "}
+              <Link to="/contact" className="link-draw">
+                Contact
+              </Link>
+            </p>
+            <p className="font-data mt-4 text-xs text-muted-foreground">
               <a href={SITE_URL} className="link-draw" rel="home">
                 btc500.net
               </a>
@@ -25,7 +43,7 @@ export function Footer() {
 
           {/* Tools */}
           <nav aria-label="Tools">
-            <h2 className="font-data mb-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            <h2 className="font-data mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
               Tools
             </h2>
             <ul className="space-y-2.5">
@@ -114,7 +132,7 @@ export function Footer() {
 
           {/* Data */}
           <nav aria-label="Data and insights">
-            <h2 className="font-data mb-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            <h2 className="font-data mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
               Data &amp; Insights
             </h2>
             <ul className="space-y-2.5">
@@ -179,7 +197,7 @@ export function Footer() {
 
           {/* Company */}
           <nav aria-label="Company">
-            <h2 className="font-data mb-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            <h2 className="font-data mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
               Company
             </h2>
             <ul className="space-y-2.5">
@@ -189,6 +207,22 @@ export function Footer() {
                   className="link-draw inline-block py-1.5 text-sm text-muted-foreground hover:text-foreground"
                 >
                   About &amp; methodology
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/editorial-policy"
+                  className="link-draw inline-block py-1.5 text-sm text-muted-foreground hover:text-foreground"
+                >
+                  Editorial policy
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/contact"
+                  className="link-draw inline-block py-1.5 text-sm text-muted-foreground hover:text-foreground"
+                >
+                  Contact
                 </Link>
               </li>
               <li>
@@ -227,7 +261,7 @@ export function Footer() {
                   <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current" aria-hidden="true">
                     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                   </svg>
-                  X
+                  X (Twitter)
                 </a>
               </li>
               <li>

@@ -15,7 +15,7 @@ interface StickyCtaProps {
 export function StickyCta({ label }: StickyCtaProps) {
   return (
     <div className="fixed inset-x-3 bottom-3 z-40 flex items-center justify-between gap-3 rounded-2xl border border-border/60 bg-card/95 px-4 py-2.5 shadow-[0_12px_32px_rgba(0,0,0,0.16)] backdrop-blur sm:hidden">
-      <span className="font-data text-[11px] leading-tight font-medium text-muted-foreground">
+      <span className="font-data text-xs leading-tight font-medium text-muted-foreground">
         <strong className="font-semibold text-primary">{label}</strong>
       </span>
       <Link

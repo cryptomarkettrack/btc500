@@ -15,7 +15,9 @@ import { Route as ArticlesRouteImport } from './routes/articles'
 import { Route as Bitcoin500DayCycleRouteImport } from './routes/bitcoin-500-day-cycle'
 import { Route as BitcoinEtfRouteImport } from './routes/bitcoin-etf'
 import { Route as BitcoinHalvingCalendarDoticsRouteImport } from './routes/bitcoin-halving-calendar[.]ics'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DcaRouteImport } from './routes/dca'
+import { Route as EditorialPolicyRouteImport } from './routes/editorial-policy'
 import { Route as EmbedRouteImport } from './routes/embed'
 import { Route as EmbedKitRouteImport } from './routes/embed-kit'
 import { Route as HalvingDatesRouteImport } from './routes/halving-dates'
@@ -82,9 +84,19 @@ const BitcoinHalvingCalendarDoticsRoute =
     path: '/bitcoin-halving-calendar.ics',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DcaRoute = DcaRouteImport.update({
   id: '/dca',
   path: '/dca',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EditorialPolicyRoute = EditorialPolicyRouteImport.update({
+  id: '/editorial-policy',
+  path: '/editorial-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EmbedRoute = EmbedRouteImport.update({
@@ -276,7 +288,9 @@ export interface FileRoutesByFullPath {
   '/bitcoin-500-day-cycle': typeof Bitcoin500DayCycleRoute
   '/bitcoin-etf': typeof BitcoinEtfRoute
   '/bitcoin-halving-calendar.ics': typeof BitcoinHalvingCalendarDoticsRoute
+  '/contact': typeof ContactRoute
   '/dca': typeof DcaRoute
+  '/editorial-policy': typeof EditorialPolicyRoute
   '/embed': typeof EmbedRoute
   '/embed-kit': typeof EmbedKitRoute
   '/halving-dates': typeof HalvingDatesRoute
@@ -319,7 +333,9 @@ export interface FileRoutesByTo {
   '/bitcoin-500-day-cycle': typeof Bitcoin500DayCycleRoute
   '/bitcoin-etf': typeof BitcoinEtfRoute
   '/bitcoin-halving-calendar.ics': typeof BitcoinHalvingCalendarDoticsRoute
+  '/contact': typeof ContactRoute
   '/dca': typeof DcaRoute
+  '/editorial-policy': typeof EditorialPolicyRoute
   '/embed': typeof EmbedRoute
   '/embed-kit': typeof EmbedKitRoute
   '/halving-dates': typeof HalvingDatesRoute
@@ -363,7 +379,9 @@ export interface FileRoutesById {
   '/bitcoin-500-day-cycle': typeof Bitcoin500DayCycleRoute
   '/bitcoin-etf': typeof BitcoinEtfRoute
   '/bitcoin-halving-calendar.ics': typeof BitcoinHalvingCalendarDoticsRoute
+  '/contact': typeof ContactRoute
   '/dca': typeof DcaRoute
+  '/editorial-policy': typeof EditorialPolicyRoute
   '/embed': typeof EmbedRoute
   '/embed-kit': typeof EmbedKitRoute
   '/halving-dates': typeof HalvingDatesRoute
@@ -408,7 +426,9 @@ export interface FileRouteTypes {
     | '/bitcoin-500-day-cycle'
     | '/bitcoin-etf'
     | '/bitcoin-halving-calendar.ics'
+    | '/contact'
     | '/dca'
+    | '/editorial-policy'
     | '/embed'
     | '/embed-kit'
     | '/halving-dates'
@@ -451,7 +471,9 @@ export interface FileRouteTypes {
     | '/bitcoin-500-day-cycle'
     | '/bitcoin-etf'
     | '/bitcoin-halving-calendar.ics'
+    | '/contact'
     | '/dca'
+    | '/editorial-policy'
     | '/embed'
     | '/embed-kit'
     | '/halving-dates'
@@ -494,7 +516,9 @@ export interface FileRouteTypes {
     | '/bitcoin-500-day-cycle'
     | '/bitcoin-etf'
     | '/bitcoin-halving-calendar.ics'
+    | '/contact'
     | '/dca'
+    | '/editorial-policy'
     | '/embed'
     | '/embed-kit'
     | '/halving-dates'
@@ -538,7 +562,9 @@ export interface RootRouteChildren {
   Bitcoin500DayCycleRoute: typeof Bitcoin500DayCycleRoute
   BitcoinEtfRoute: typeof BitcoinEtfRoute
   BitcoinHalvingCalendarDoticsRoute: typeof BitcoinHalvingCalendarDoticsRoute
+  ContactRoute: typeof ContactRoute
   DcaRoute: typeof DcaRoute
+  EditorialPolicyRoute: typeof EditorialPolicyRoute
   EmbedRoute: typeof EmbedRoute
   EmbedKitRoute: typeof EmbedKitRoute
   HalvingDatesRoute: typeof HalvingDatesRoute
@@ -604,11 +630,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BitcoinHalvingCalendarDoticsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dca': {
       id: '/dca'
       path: '/dca'
       fullPath: '/dca'
       preLoaderRoute: typeof DcaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/editorial-policy': {
+      id: '/editorial-policy'
+      path: '/editorial-policy'
+      fullPath: '/editorial-policy'
+      preLoaderRoute: typeof EditorialPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/embed': {
@@ -902,7 +942,9 @@ const rootRouteChildren: RootRouteChildren = {
   Bitcoin500DayCycleRoute: Bitcoin500DayCycleRoute,
   BitcoinEtfRoute: BitcoinEtfRoute,
   BitcoinHalvingCalendarDoticsRoute: BitcoinHalvingCalendarDoticsRoute,
+  ContactRoute: ContactRoute,
   DcaRoute: DcaRoute,
+  EditorialPolicyRoute: EditorialPolicyRoute,
   EmbedRoute: EmbedRoute,
   EmbedKitRoute: EmbedKitRoute,
   HalvingDatesRoute: HalvingDatesRoute,

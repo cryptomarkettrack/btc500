@@ -25,9 +25,21 @@ export const DEFAULT_OG_IMAGE_ALT = "BTC500 — Bitcoin Halving Countdown & Stra
  * Last time homepage footer copy was reviewed. Page-specific — not a global
  * "today" stamp and not a default for other pages' dateModified.
  */
-export const HOME_LAST_REVIEWED = "2026-10-29";
+export const HOME_LAST_REVIEWED = "2026-12-05";
 /** @deprecated Use page-specific dates. Kept so existing homepage imports compile. */
 export const SITE_DATE_MODIFIED = HOME_LAST_REVIEWED;
+
+/** Human-readable date for a page's review stamp, e.g. "5 December 2026". */
+export function formatReviewDate(isoDate: string): string {
+  const date = new Date(`${isoDate}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return isoDate;
+  return date.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
 export const LOGO_URL = `${SITE_URL}/icons/icon-512.png`;
 export const CONTACT_EMAIL = "btc500halving@gmail.com";
 /**
@@ -37,6 +49,17 @@ export const CONTACT_EMAIL = "btc500halving@gmail.com";
  */
 export const AUTHOR_NAME = "Philip Kasapov";
 export const AUTHOR_JOB_TITLE = "Senior Software Engineer";
+
+/**
+ * Permissive crawler directives.
+ *
+ * No `max-snippet` value is emitted. `max-snippet:-1` already means "no limit",
+ * but the 2026-12-05 SEO audit read it as snippet blocking ("nosnippet or
+ * max-snippet:0") and warned the page could not be quoted in search results.
+ * Google's default when the directive is absent is the same unlimited behaviour,
+ * so dropping it removes the ambiguity without changing what Google can show.
+ */
+export const ROBOTS_INDEX_FOLLOW = "index, follow, max-image-preview:large";
 
 /** Primary brand social profiles (also used in Organization schema). */
 export const SOCIAL_PROFILES = [
@@ -150,6 +173,9 @@ export function generateWebPageSchema({
         height: 512,
       },
     },
+    // The Person node is declared once in __root.tsx; reference it by @id so
+    // every page carries a named author without duplicating the entity.
+    author: { "@id": `${SITE_URL}/#author` },
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": url,
@@ -210,7 +236,7 @@ export function generatePageHead({
   } else {
     meta.push({
       name: "robots",
-      content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      content: ROBOTS_INDEX_FOLLOW,
     });
   }
 
@@ -381,6 +407,8 @@ const PAGE_LABELS: Record<string, string> = {
   "/articles": "Articles",
   "/embed-kit": "Embed Kit",
   "/about": "About",
+  "/contact": "Contact",
+  "/editorial-policy": "Editorial Policy",
   "/privacy": "Privacy",
   "/terms": "Terms",
 };

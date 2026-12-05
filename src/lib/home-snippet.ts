@@ -61,6 +61,14 @@ function shortDate(date: Date): string {
   });
 }
 
+function shortDateNoYear(date: Date): string {
+  return date.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  });
+}
+
 function longDate(date: Date): string {
   return date.toLocaleDateString("en-GB", {
     day: "numeric",
@@ -122,12 +130,17 @@ export function buildHomeSnippet(input: {
     };
   }
 
+  const buyLabelTitle = shortDateNoYear(buy);
+
   return {
     phase: "after",
     halvingYear,
     buyLabelShort,
     buyLabelLong,
-    title: `Next Bitcoin Halving ${halvingYear}: Window Opened ${buyLabelShort} | BTC500`,
+    // "Buy Window Opened 28 Nov" fits within 60 chars; the previous
+    // "Window Opened 28 Nov 2026" was 61 and got truncated in SERPs. The full
+    // buy date (with year) stays in the meta description and on the page.
+    title: `Next Bitcoin Halving ${halvingYear}: Buy Window Opened ${buyLabelTitle} | BTC500`,
     description: `The BTC500 buy window opened ${buyLabelLong}, 500 days before the ${halvingMonthYear} halving. Track the live $50,000 paper P&L and the dated record.`,
   };
 }

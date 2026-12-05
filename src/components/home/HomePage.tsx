@@ -27,7 +27,13 @@ import { lazy, Suspense, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { getIndexableArticles, type ArticleMeta } from "@/lib/articles";
 import { trackCta } from "@/lib/analytics";
-import { HOME_LAST_REVIEWED } from "@/lib/site";
+import {
+  AUTHOR_JOB_TITLE,
+  AUTHOR_NAME,
+  CONTACT_EMAIL,
+  HOME_LAST_REVIEWED,
+  formatReviewDate,
+} from "@/lib/site";
 import {
   halvingQuery,
   btcPriceQuery,
@@ -74,6 +80,7 @@ export function HomePage() {
   const signal = signalRes.data ?? { price: null, date: null, source: "unavailable" };
   const backtestRows = toBacktestRows(simulatorRes.data?.cycles ?? []);
   const now = useNow(60_000);
+  const reviewedLabel = formatReviewDate(HOME_LAST_REVIEWED);
   const cycleShareCardRef = useRef<HTMLDivElement>(null);
   const [previewOpen, setPreviewOpen] = useState(false);
 
@@ -209,7 +216,7 @@ export function HomePage() {
         {/* ===== 01. THE RULE ===== */}
         <section className="pt-24 sm:pt-28" aria-labelledby="rule-heading">
           <div className="max-w-2xl">
-            <p className="font-data text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
+            <p className="font-data text-xs font-semibold uppercase tracking-[0.18em] text-primary">
               01 / The rule
             </p>
             <h2
@@ -315,7 +322,7 @@ export function HomePage() {
         {isHolding && (
           <section className="pt-20 sm:pt-24" aria-label="Live position P&L">
             <div className="max-w-2xl">
-              <p className="font-data text-[11px] font-semibold uppercase tracking-[0.18em] text-success">
+              <p className="font-data text-xs font-semibold uppercase tracking-[0.18em] text-success">
                 02 / Live position — P&L tracker
               </p>
               <h2 className="mt-3 text-3xl leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-4xl">
@@ -331,7 +338,7 @@ export function HomePage() {
 
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div className="lift rounded-2xl border border-white/10 bg-[var(--panel)] p-6">
-                <div className="font-data text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                <div className="font-data text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                   Bought on (T−500)
                 </div>
                 <div className="mt-1 text-sm font-semibold text-muted-foreground">
@@ -340,24 +347,24 @@ export function HomePage() {
                 <div className="mt-2 text-2xl font-bold text-foreground">
                   {buyPrice != null ? formatUsd(buyPrice) : "—"}
                 </div>
-                <p className="mt-1 text-[11px] text-muted-foreground">
+                <p className="mt-1 text-xs text-muted-foreground">
                   Hourly close at buy timestamp
                 </p>
               </div>
 
               <div className="lift rounded-2xl border border-white/10 bg-[var(--panel)] p-6">
-                <div className="font-data text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                <div className="font-data text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                   BTC now
                 </div>
                 <div className="mt-1 text-sm font-semibold text-muted-foreground">Live mark</div>
                 <div className="mt-2 text-2xl font-bold text-foreground">
                   {currentPrice != null ? formatUsd(currentPrice) : "—"}
                 </div>
-                <p className="mt-1 text-[11px] text-muted-foreground">Current price</p>
+                <p className="mt-1 text-xs text-muted-foreground">Current price</p>
               </div>
 
               <div className="lift rounded-2xl border border-white/10 bg-[var(--panel)] p-6">
-                <div className="font-data text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                <div className="font-data text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                   Investment
                 </div>
                 <div className="mt-1 text-sm font-semibold text-muted-foreground">
@@ -366,7 +373,7 @@ export function HomePage() {
                 <div className="mt-2 text-2xl font-bold text-foreground">
                   {formatUsd(INVESTMENT)}
                 </div>
-                <p className="mt-1 text-[11px] text-muted-foreground">Capital deployed at entry</p>
+                <p className="mt-1 text-xs text-muted-foreground">Capital deployed at entry</p>
               </div>
 
               <div
@@ -378,7 +385,7 @@ export function HomePage() {
                       : ""
                 }`}
               >
-                <div className="font-data text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                <div className="font-data text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                   Current P&L
                 </div>
                 <div className="mt-1 text-sm font-semibold text-muted-foreground">
@@ -414,7 +421,7 @@ export function HomePage() {
                       : "—"}
                   </span>
                 </div>
-                <p className="mt-1 text-[11px] text-muted-foreground">
+                <p className="mt-1 text-xs text-muted-foreground">
                   {pnlAmount != null
                     ? isProfit
                       ? "You're in profit on the rule."
@@ -424,7 +431,7 @@ export function HomePage() {
               </div>
             </div>
 
-            <p className="font-data mt-6 rounded-xl border border-white/10 bg-[var(--panel)] px-4 py-3 text-[11px] leading-relaxed text-muted-foreground">
+            <p className="font-data mt-6 rounded-xl border border-white/10 bg-[var(--panel)] px-4 py-3 text-xs leading-relaxed text-muted-foreground">
               {pnl.quote}
             </p>
 
@@ -524,7 +531,7 @@ export function HomePage() {
                   key={c.label}
                   className="lift rounded-2xl border border-white/10 bg-[var(--panel)] p-5"
                 >
-                  <div className="font-data text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  <div className="font-data text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                     {c.label}
                   </div>
                   <div className="mt-4 space-y-2 text-sm">
@@ -595,7 +602,7 @@ export function HomePage() {
         {/* ===== 05. THE TOOLS ===== */}
         <section className="pt-20 sm:pt-24" aria-labelledby="tools-heading">
           <div className="max-w-2xl">
-            <p className="font-data text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
+            <p className="font-data text-xs font-semibold uppercase tracking-[0.18em] text-primary">
               05 / Choose your depth
             </p>
             <h2
@@ -703,7 +710,7 @@ export function HomePage() {
               to="/bitcoin-500-day-cycle"
               className="group lift flex flex-col rounded-2xl border border-primary/30 bg-primary/[0.06] p-6"
             >
-              <div className="mb-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-primary-foreground">
+              <div className="mb-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-primary-foreground">
                 <BookOpen className="h-3 w-3" />
                 Start here
               </div>
@@ -735,7 +742,7 @@ export function HomePage() {
 
         {/* ===== LIVE SIGNAL RECORD + SHARE ===== */}
         <section className="pt-20 sm:pt-24" aria-labelledby="signal-record-heading">
-          <p className="font-data text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
+          <p className="font-data text-xs font-semibold uppercase tracking-[0.18em] text-primary">
             Live signal / The 500-day record
           </p>
           <h2
@@ -757,7 +764,7 @@ export function HomePage() {
         {/* ===== FAQ ===== */}
         <section className="pt-20 sm:pt-24" aria-labelledby="faq-heading">
           <div className="max-w-2xl">
-            <p className="font-data text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
+            <p className="font-data text-xs font-semibold uppercase tracking-[0.18em] text-primary">
               06 / Skeptic&apos;s corner
             </p>
             <h2
@@ -776,6 +783,107 @@ export function HomePage() {
             {FAQ_ITEMS.map((item) => (
               <FaqItem key={item.question} question={item.question} answer={item.answer} />
             ))}
+          </div>
+        </section>
+
+        {/* ===== EDITORIAL / E-E-A-T ===== */}
+        <section className="pt-20 sm:pt-24" aria-labelledby="editorial-heading">
+          <div className="grid gap-8 rounded-[24px] border border-white/10 bg-[var(--panel)] p-7 sm:grid-cols-[1.5fr_1fr] sm:p-10">
+            <div>
+              <p className="font-data text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+                Editorial &amp; data provenance
+              </p>
+              <h2
+                id="editorial-heading"
+                className="mt-3 text-2xl leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-3xl"
+              >
+                Who writes BTC500, and how the numbers are checked
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                BTC500 is written and reviewed by{" "}
+                <Link
+                  to="/about"
+                  hash="author"
+                  rel="author"
+                  className="font-semibold text-foreground underline decoration-primary/40 underline-offset-2 hover:decoration-primary"
+                >
+                  Philip Kasapov
+                </Link>
+                , a senior software engineer who is responsible for the methodology, the data
+                pipeline and every published figure. There is no anonymous content feed: if a number
+                on this page changes, a named person changed it and the review date moved with it.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Prices are computed, never typed by hand. Historical returns use Bitstamp daily
+                closes; the live mark streams from Coinbase, Kraken and Binance, with a server
+                snapshot as the fallback. Block height comes from public Bitcoin APIs, ETF flows
+                from the TFTC open series, and insider transactions from SEC Form 4 filings. The
+                same bundled archive feeds the charts, the simulator and the downloadable dataset,
+                so a figure cannot drift between pages.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Every completed window is reported as history, not as a forecast. Past performance
+                does not guarantee future results, and nothing here is personal financial advice.
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-5 border-t border-white/10 pt-6 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-8">
+              <dl className="space-y-4 text-sm">
+                <div>
+                  <dt className="font-data text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                    Last reviewed
+                  </dt>
+                  <dd className="mt-1 font-medium text-foreground">
+                    <time dateTime={HOME_LAST_REVIEWED}>{reviewedLabel}</time>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-data text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                    Content responsibility
+                  </dt>
+                  <dd className="mt-1 font-medium text-foreground">
+                    {AUTHOR_NAME}, {AUTHOR_JOB_TITLE}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-data text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                    Corrections
+                  </dt>
+                  <dd className="mt-1">
+                    <a
+                      href={`mailto:${CONTACT_EMAIL}`}
+                      className="font-medium text-primary underline underline-offset-2"
+                    >
+                      {CONTACT_EMAIL}
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+
+              <div className="flex flex-wrap gap-1.5">
+                {["Independent", "Free to use", "No sponsored content", "No affiliate links"].map(
+                  (label) => (
+                    <span
+                      key={label}
+                      className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs font-medium text-muted-foreground"
+                    >
+                      {label}
+                    </span>
+                  ),
+                )}
+              </div>
+
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                <Link to="/editorial-policy" className="font-semibold text-primary hover:underline">
+                  Read the editorial policy
+                </Link>{" "}
+                or{" "}
+                <Link to="/contact" className="font-semibold text-primary hover:underline">
+                  contact the author
+                </Link>
+                .
+              </p>
+            </div>
           </div>
         </section>
 
@@ -812,7 +920,11 @@ export function HomePage() {
         <p className="pt-16 text-center text-xs text-muted-foreground">
           Data refreshes automatically. Halving estimate from Bitcoin block height · BTC price
           streams from Coinbase, Kraken or Binance in your browser, with a server snapshot as the
-          fallback. Last reviewed {HOME_LAST_REVIEWED}.
+          fallback. Reviewed{" "}
+          <time dateTime={HOME_LAST_REVIEWED}>{reviewedLabel}</time> ·{" "}
+          <Link to="/editorial-policy" className="underline underline-offset-2 hover:text-foreground">
+            Editorial policy
+          </Link>
         </p>
       </main>
 
@@ -947,7 +1059,7 @@ function HowItWorksCard({
       className="lift flex flex-col rounded-2xl border border-white/10 bg-[var(--panel)] p-6"
     >
       <div className="mb-5 flex items-center justify-between">
-        <span className="font-data text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+        <span className="font-data text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
           {step}
         </span>
         <Icon className="h-5 w-5" style={{ color: accent }} />
@@ -1000,7 +1112,7 @@ function ArticleCard({ article }: { article: ArticleMeta }) {
   return (
     <Link to={`/articles/${article.slug}` as "/articles/btc500-strategy"} className="group block">
       <div className="lift flex h-full flex-col rounded-2xl border border-white/10 bg-[var(--panel)] p-6">
-        <div className="font-data flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+        <div className="font-data flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
           <span>{article.articleSection}</span>
           <span>·</span>
           <span>{article.readTime}</span>

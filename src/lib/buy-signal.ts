@@ -26,7 +26,7 @@ export const CYCLE_HIGH_USD = 126_198;
 export const SIGNAL_PATH = "/is-now-the-buy-point";
 export const SIGNAL_URL = `${SITE_URL}${SIGNAL_PATH}`;
 /** The live countdown card generated at request time (see src/routes/api.og.ts). */
-export const SIGNAL_OG_IMAGE = `${SITE_URL}/api/og`;
+export const SIGNAL_OG_IMAGE = `${SITE_URL}/api/og.png`;
 export const SHARE_TWEET =
   "Bitcoin is 500 days from the next halving. The 500-day rule says this is the buy window.";
 

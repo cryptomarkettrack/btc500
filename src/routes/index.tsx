@@ -8,6 +8,7 @@ import {
   generateWebPageSchema,
 } from "@/lib/site";
 import { FAQ_ITEMS } from "@/lib/faq";
+import { HOME_LAST_REVIEWED } from "@/lib/site";
 import { RouteDataError, RouteNotFound } from "@/components/route/RouteDataError";
 import { HomePage } from "@/components/home/HomePage";
 import {
@@ -28,6 +29,8 @@ const homePageSchema = [
     description:
       "BTC500 is a rules-based Bitcoin plan: buy 500 days before the halving, sell 500 days after. Live countdown, the full record, and a free simulator.",
     breadcrumbs: [{ name: "Home", path: "/" }],
+    datePublished: "2026-07-11",
+    dateModified: HOME_LAST_REVIEWED,
   }),
   generateSpeakableSchema({
     path: "/",
