@@ -8,6 +8,8 @@ interface Btc500HeroProps {
   daysLeft?: number;
   /** Days until sell (wait-sell phase). */
   daysUntilSell?: number;
+  /** Calendar days elapsed since the buy point, used to place the current marker accurately. */
+  daysSinceBuy?: number;
   /** Label shown at the buy point, e.g. "bought Nov 4, 2026". */
   buyDateLabel?: string;
   /** Current cycle phase, used to place the "where we are" market marker. */
@@ -63,10 +65,15 @@ const styleWeAreHere: CSSProperties = {
   letterSpacing: "0.06em",
 };
 
+function clamp01(value: number): number {
+  return Math.max(0, Math.min(1, value));
+}
+
 export function Btc500Hero({
   price,
   daysLeft = 500,
   daysUntilSell,
+  daysSinceBuy,
   buyDateLabel,
   phase,
   compact = false,
@@ -132,31 +139,32 @@ export function Btc500Hero({
   }
 
   // Determine the "where we are" market marker on the chart based on cycle phase.
+  // Keep the dot itself on today's position; never nudge it to clear a label.
   let markerX = 310; // default: buy point
   let showMarker = false;
 
-  if (phase === "wait-buy" && daysLeft != null && daysLeft > 0 && daysLeft <= 500) {
+  if (phase === "wait-buy" && daysLeft != null && daysLeft > 0 && daysLeft <= WINDOW_DAYS) {
     showMarker = true;
-    const progress = (500 - daysLeft) / 500;
+    const progress = clamp01((WINDOW_DAYS - daysLeft) / WINDOW_DAYS);
     markerX = 10 + progress * 300; // start (x=10) → buy point (x=310)
-  } else if (
-    phase === "wait-sell" &&
-    daysUntilSell != null &&
-    daysUntilSell >= 0
-  ) {
+  } else if (phase === "wait-sell" && daysUntilSell != null && daysUntilSell >= 0) {
     showMarker = true;
-    // During the holding phase we can still be before the halving (between the
-    // T-500 buy and the halving), so days-until-sell spans up to ~2×WINDOW_DAYS.
-    // Place the marker on the buy→halving leg while pre-halving, halving→sell after.
-    const daysSinceBuy = Math.max(0, 2 * WINDOW_DAYS - daysUntilSell);
-    const daysSinceHalving = daysSinceBuy - WINDOW_DAYS;
-    if (daysSinceHalving < 0) {
-      // holding before the halving → between buy (x=310) and halving (x=460)
-      markerX = 310 + (daysSinceBuy / WINDOW_DAYS) * 150;
-      // keep the full-height marker clear of the bought-callout zone near the buy point
-      markerX = Math.max(markerX, 356);
+
+    // A published buy can sit a few days either side of nominal T−500, so the
+    // buy→halving and halving→sell legs are not necessarily both 500 days.
+    // daysUntilSell = daysUntilHalving + 500 during the pre-halving leg.
+    const daysUntilHalving = Math.max(0, daysUntilSell - WINDOW_DAYS);
+    const elapsedSinceBuy = Math.max(0, daysSinceBuy ?? 2 * WINDOW_DAYS - daysUntilSell);
+
+    if (daysUntilSell > WINDOW_DAYS) {
+      // Holding before the halving → buy (x=310) to halving (x=460).
+      const buyToHalvingDays = elapsedSinceBuy + daysUntilHalving;
+      const progress = buyToHalvingDays > 0 ? clamp01(elapsedSinceBuy / buyToHalvingDays) : 1;
+      markerX = 310 + progress * 150;
     } else {
-      markerX = 460 + (daysSinceHalving / WINDOW_DAYS) * 210; // halving (x=460) → sell point (x=670)
+      // Halving (x=460) → sell point (x=670).
+      const daysSinceHalving = Math.max(0, WINDOW_DAYS - daysUntilSell);
+      markerX = 460 + clamp01(daysSinceHalving / WINDOW_DAYS) * 210;
     }
   } else if (phase === "done") {
     showMarker = true;
@@ -267,7 +275,13 @@ export function Btc500Hero({
                 strokeWidth="3"
               />
               {/* Callout line from the dot up to the label, like the buy callout */}
-              <line className="callout-line" x1={markerX} y1={markerY} x2={markerX} y2={markerY - 22} />
+              <line
+                className="callout-line"
+                x1={markerX}
+                y1={markerY}
+                x2={markerX}
+                y2={markerY - 22}
+              />
               {/* "we are here" label with black contrast — above the dot */}
               <text
                 suppressHydrationWarning
@@ -310,10 +324,29 @@ export function Btc500Hero({
           <line className="callout-line" x1="310" y1="332" x2="310" y2="378" />
           <circle className="zone-fill" cx="310" cy="415" r="44" />
           <circle className="zone-ring" cx="310" cy="415" r="44" />
-          <text className="zone-label" x="310" y="408" textAnchor="middle" style={{ ...styleZoneLabel, fill: phase === "wait-sell" || phase === "done" ? "var(--success)" : "var(--primary)" }}>
+          <text
+            className="zone-label"
+            x="310"
+            y="408"
+            textAnchor="middle"
+            style={{
+              ...styleZoneLabel,
+              fill: phase === "wait-sell" || phase === "done" ? "var(--success)" : "var(--primary)",
+            }}
+          >
             {phase === "wait-sell" || phase === "done" ? "bought" : "to buy"}
           </text>
-          <text className="day-label" x="310" y="422" textAnchor="middle" style={{ ...styleDayLabel, fontSize: "11px", fill: phase === "wait-sell" || phase === "done" ? "var(--success)" : "var(--primary)" }}>
+          <text
+            className="day-label"
+            x="310"
+            y="422"
+            textAnchor="middle"
+            style={{
+              ...styleDayLabel,
+              fontSize: "11px",
+              fill: phase === "wait-sell" || phase === "done" ? "var(--success)" : "var(--primary)",
+            }}
+          >
             {buyDateLabel ?? "−500d"}
           </text>
 
