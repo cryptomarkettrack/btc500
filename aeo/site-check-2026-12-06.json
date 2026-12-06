@@ -1,0 +1,305 @@
+{
+  "domain": "btc500.net",
+  "homepage": {
+    "status": 200,
+    "final_url": "https://btc500.net/",
+    "raw_html_text_chars": 14946,
+    "schema_types": [
+      "Answer",
+      "BreadcrumbList",
+      "ContactPoint",
+      "FAQPage",
+      "HowTo",
+      "HowToStep",
+      "ImageObject",
+      "ListItem",
+      "MonetaryAmount",
+      "Offer",
+      "Organization",
+      "Person",
+      "Question",
+      "SpeakableSpecification",
+      "WebApplication",
+      "WebPage",
+      "WebSite"
+    ],
+    "canonical": "https://btc500.net/"
+  },
+  "robots_txt": {
+    "status": 200,
+    "paths_checked": [
+      "/",
+      "/blog/",
+      "/docs/",
+      "/pricing"
+    ],
+    "blocked_paths": {}
+  },
+  "crawler_fetch": {
+    "OAI-SearchBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "ChatGPT-User": {
+      "status": 200,
+      "challenged": false
+    },
+    "GPTBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "PerplexityBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "Perplexity-User": {
+      "status": 200,
+      "challenged": false
+    },
+    "ClaudeBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "Claude-User": {
+      "status": 200,
+      "challenged": false
+    },
+    "Googlebot": {
+      "status": 200,
+      "challenged": false
+    },
+    "Bingbot": {
+      "status": 200,
+      "challenged": false
+    },
+    "Meta-ExternalAgent": {
+      "status": 200,
+      "challenged": false
+    },
+    "Amazonbot": {
+      "status": 200,
+      "challenged": false
+    },
+    "DuckAssistBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "MistralAI-User": {
+      "status": 200,
+      "challenged": false
+    }
+  },
+  "crawler_fetch_caveat": "The CDN test sends each crawler's user agent from your own IP address. Cloudflare and other CDNs verify real bots by their IP addresses, so this can be wrong both ways: a CDN may block the fake bot while letting the real one in (common for Googlebot and Bingbot), or let the fake one in while blocking the real one. Confirm a block in the CDN's bot settings or server logs before fixing it.",
+  "llms_txt": {
+    "status": 200,
+    "present": true,
+    "lines": 110
+  },
+  "pricing_page": {
+    "url": "https://btc500.net/pricing",
+    "status": 404,
+    "raw_html_text_chars": 0,
+    "prices_in_raw_html": []
+  },
+  "sitemap": {
+    "sitemaps_found": [
+      "https://btc500.net/sitemap.xml"
+    ],
+    "fetch_errors": [],
+    "urls_counted": 25,
+    "urls_with_lastmod": 25,
+    "newest_lastmod": "2026-12-01",
+    "distinct_lastmod_dates": 12,
+    "note": ""
+  },
+  "subdomain_robots_txt": {},
+  "crawl": [
+    {
+      "url": "https://btc500.net/",
+      "status": 200,
+      "text_chars": 14946,
+      "canonical": "https://btc500.net/",
+      "noindex": false
+    },
+    {
+      "url": "https://btc500.net/pricing",
+      "status": 404,
+      "text_chars": 0,
+      "canonical": null,
+      "noindex": false
+    },
+    {
+      "url": "https://btc500.net/articles",
+      "status": 200,
+      "text_chars": 6449,
+      "canonical": "https://btc500.net/articles",
+      "noindex": false
+    },
+    {
+      "url": "https://btc500.net/articles/rupl",
+      "status": 200,
+      "text_chars": 9258,
+      "canonical": "https://btc500.net/articles/rupl",
+      "noindex": false
+    },
+    {
+      "url": "https://btc500.net/articles/btc500-strategy",
+      "status": 200,
+      "text_chars": 13267,
+      "canonical": "https://btc500.net/articles/btc500-strategy",
+      "noindex": false
+    },
+    {
+      "url": "https://btc500.net/articles/bip-110-rejection",
+      "status": 200,
+      "text_chars": 16524,
+      "canonical": "https://btc500.net/articles/bip-110-rejection",
+      "noindex": false
+    },
+    {
+      "url": "https://btc500.net/articles/why-btc500-exists",
+      "status": 200,
+      "text_chars": 5355,
+      "canonical": "https://btc500.net/articles/why-btc500-exists",
+      "noindex": false
+    },
+    {
+      "url": "https://btc500.net/articles/sec-cancels-regulation-crypto",
+      "status": 200,
+      "text_chars": 14825,
+      "canonical": "https://btc500.net/articles/sec-cancels-regulation-crypto",
+      "noindex": false
+    },
+    {
+      "url": "https://btc500.net/articles/solar-eclipse-bitcoin-halving",
+      "status": 200,
+      "text_chars": 10384,
+      "canonical": "https://btc500.net/articles/solar-eclipse-bitcoin-halving",
+      "noindex": false
+    },
+    {
+      "url": "https://btc500.net/dca",
+      "status": 200,
+      "text_chars": 10688,
+      "canonical": "https://btc500.net/dca",
+      "noindex": false
+    },
+    {
+      "url": "https://btc500.net/news",
+      "status": 200,
+      "text_chars": 8134,
+      "canonical": "https://btc500.net/news",
+      "noindex": false
+    },
+    {
+      "url": "https://btc500.net/timeline",
+      "status": 200,
+      "text_chars": 9072,
+      "canonical": "https://btc500.net/timeline",
+      "noindex": false
+    },
+    {
+      "url": "https://btc500.net/embed-kit",
+      "status": 200,
+      "text_chars": 2138,
+      "canonical": "https://btc500.net/embed-kit",
+      "noindex": false
+    },
+    {
+      "url": "https://btc500.net/paper-buy",
+      "status": 200,
+      "text_chars": 6531,
+      "canonical": "https://btc500.net/paper-buy",
+      "noindex": false
+    },
+    {
+      "url": "https://btc500.net/simulator",
+      "status": 200,
+      "text_chars": 10757,
+      "canonical": "https://btc500.net/simulator",
+      "noindex": false
+    },
+    {
+      "url": "https://btc500.net/bitcoin-etf",
+      "status": 200,
+      "text_chars": 8340,
+      "canonical": "https://btc500.net/bitcoin-etf",
+      "noindex": false
+    },
+    {
+      "url": "https://btc500.net/liquidation",
+      "status": 200,
+      "text_chars": 3879,
+      "canonical": "https://btc500.net/liquidation",
+      "noindex": false
+    },
+    {
+      "url": "https://btc500.net/halving-dates",
+      "status": 200,
+      "text_chars": 8896,
+      "canonical": "https://btc500.net/halving-dates",
+      "noindex": false
+    },
+    {
+      "url": "https://btc500.net/halving-spacing",
+      "status": 200,
+      "text_chars": 7613,
+      "canonical": "https://btc500.net/halving-spacing",
+      "noindex": false
+    },
+    {
+      "url": "https://btc500.net/insider-trading",
+      "status": 200,
+      "text_chars": 18176,
+      "canonical": "https://btc500.net/insider-trading",
+      "noindex": false
+    },
+    {
+      "url": "https://btc500.net/editorial-policy",
+      "status": 200,
+      "text_chars": 3455,
+      "canonical": "https://btc500.net/editorial-policy",
+      "noindex": false
+    },
+    {
+      "url": "https://btc500.net/is-now-the-buy-point",
+      "status": 200,
+      "text_chars": 3567,
+      "canonical": "https://btc500.net/is-now-the-buy-point",
+      "noindex": false
+    },
+    {
+      "url": "https://btc500.net/bitcoin-500-day-cycle",
+      "status": 200,
+      "text_chars": 19073,
+      "canonical": "https://btc500.net/bitcoin-500-day-cycle",
+      "noindex": false
+    },
+    {
+      "url": "https://btc500.net/when-to-sell-bitcoin-after-halving",
+      "status": 200,
+      "text_chars": 6258,
+      "canonical": "https://btc500.net/when-to-sell-bitcoin-after-halving",
+      "noindex": false
+    },
+    {
+      "url": "https://btc500.net/about",
+      "status": 200,
+      "text_chars": 5865,
+      "canonical": "https://btc500.net/about",
+      "noindex": false
+    },
+    {
+      "url": "https://btc500.net/contact",
+      "status": 200,
+      "text_chars": 2159,
+      "canonical": "https://btc500.net/contact",
+      "noindex": false
+    }
+  ],
+  "problems": [
+    "/pricing returned 404. If pricing lives elsewhere, rerun with --pricing <path>.",
+    "https://btc500.net/pricing returned 404."
+  ],
+  "could_not_fetch": []
+}

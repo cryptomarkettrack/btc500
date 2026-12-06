@@ -18,8 +18,21 @@
       "blurb": "people who want reproducible historical cycle data, a simulator and a public paper-trade record they can cite"
     }
   ],
-  "not_confused_with": [],
+  "not_confused_with": [
+    { "name": "Bestarc BTC500 Pro plasma cutter", "domain": "bestarctools.com", "terms": ["plasma", "cutter", "cutting", "welding", "Bestarc", "torch"] },
+    { "name": "BTC500 Solana token", "domain": "solana.com", "terms": ["token", "Solana", "memecoin", "presale", "airdrop"] }
+  ],
   "competitors": {
+    "Glassnode": { "domain": "glassnode.com" },
+    "TradingView": { "domain": "tradingview.com" },
+    "Bitcoin Magazine Pro": { "domain": "bitcoinmagazinepro.com", "aliases": ["LookIntoBitcoin", "Look Into Bitcoin"] },
+    "Bitbo": { "domain": "bitbo.io", "aliases": ["charts.bitbo.io"] },
+    "CryptoQuant": { "domain": "cryptoquant.com" },
+    "Checkonchain": { "domain": "checkonchain.com", "aliases": ["CheckOnChain"] },
+    "Coin Metrics": { "domain": "coinmetrics.io", "aliases": ["CoinMetrics"] },
+    "CoinGecko": { "domain": "coingecko.com" },
+    "Cyclometer": { "domain": "cyclometer.io" },
+    "mempool.space": { "domain": "mempool.space" },
     "BTC Cycle Lab": { "domain": "btccyclelab.com" },
     "CoinGlass": { "domain": "coinglass.com" },
     "Galaxy Research": { "domain": "galaxy.com", "aliases": ["Galaxy Digital"] },

@@ -1,0 +1,2047 @@
+{
+  "brand": "BTC500",
+  "summary": {
+    "answers": 48,
+    "brand_named": "5/48",
+    "own_site_cited": "0/48",
+    "named_first": "3/48",
+    "by_engine": {
+      "chatgpt": {
+        "named": "5/24",
+        "own_site_cited": "0/24",
+        "recommended": "4/24"
+      },
+      "claude": {
+        "named": "0/24",
+        "own_site_cited": "0/24",
+        "recommended": "0/24"
+      }
+    },
+    "by_type": {
+      "alternatives": {
+        "named": "1/8",
+        "own_site_cited": "0/8",
+        "recommended": "1/8"
+      },
+      "best": {
+        "named": "2/12",
+        "own_site_cited": "0/12",
+        "recommended": "2/12"
+      },
+      "howto": {
+        "named": "0/8",
+        "own_site_cited": "0/8",
+        "recommended": "0/8"
+      },
+      "persona": {
+        "named": "0/8",
+        "own_site_cited": "0/8",
+        "recommended": "0/8"
+      },
+      "price": {
+        "named": "1/6",
+        "own_site_cited": "0/6",
+        "recommended": "1/6"
+      },
+      "vs": {
+        "named": "1/6",
+        "own_site_cited": "0/6",
+        "recommended": "0/6"
+      }
+    },
+    "by_words": {
+      "buyer": {
+        "named": "3/22",
+        "own_site_cited": "0/22",
+        "recommended": "2/22"
+      },
+      "category": {
+        "named": "2/26",
+        "own_site_cited": "0/26",
+        "recommended": "2/26"
+      }
+    },
+    "times_named_per_brand": {
+      "TradingView": 16,
+      "Glassnode": 14,
+      "Bitcoin Magazine Pro": 12,
+      "Checkonchain": 11,
+      "CoinGecko": 10,
+      "Coin Metrics": 9,
+      "CoinGlass": 8,
+      "CryptoQuant": 8,
+      "mempool.space": 8,
+      "BTC Cycle Lab": 7,
+      "Bitbo": 6,
+      "BTC500": 5,
+      "Cyclometer": 4,
+      "Galaxy Research": 3,
+      "CoinDesk": 3,
+      "VanEck": 2,
+      "Pantera Capital": 2
+    },
+    "top_cited_third_party_domains": [
+      [
+        "mitrade.com",
+        3
+      ],
+      [
+        "cointelegraph.com",
+        3
+      ],
+      [
+        "finance.yahoo.com",
+        3
+      ],
+      [
+        "cryptonews.net",
+        2
+      ],
+      [
+        "binance.com",
+        2
+      ],
+      [
+        "gate.com",
+        2
+      ],
+      [
+        "lookintobitcoin.com",
+        1
+      ],
+      [
+        "coinstats.app",
+        1
+      ],
+      [
+        "cryptoslate.com",
+        1
+      ],
+      [
+        "kucoin.com",
+        1
+      ],
+      [
+        "schwab.com",
+        1
+      ],
+      [
+        "ae.marketscreener.com",
+        1
+      ],
+      [
+        "blog.bitfinex.com",
+        1
+      ],
+      [
+        "fxstreet.com",
+        1
+      ],
+      [
+        "nasdaq.com",
+        1
+      ]
+    ],
+    "answers_naming_no_tracked_brand": [
+      "chatgpt/p04",
+      "chatgpt/p07",
+      "chatgpt/p09",
+      "chatgpt/p19",
+      "chatgpt/p21",
+      "claude/p08",
+      "claude/p10",
+      "claude/p20"
+    ],
+    "recommended_names_matching_no_tracked_brand": {
+      "Yahoo Finance": 4,
+      "BeInCrypto": 2,
+      "IBTimes": 2,
+      "Capriole": 2,
+      "Blockchain.com": 2,
+      "Blockchain Center": 2,
+      "Trinity Insights": 1,
+      "CryptoKeyhole": 1,
+      "FRED": 1,
+      "CoinSentry": 1,
+      "MarginPad": 1,
+      "Bitcoin.org": 1,
+      "Bitcoin.com Charts": 1,
+      "HalvingLens": 1,
+      "CoinShares Research": 1,
+      "Investing.com": 1,
+      "Finst": 1,
+      "DurdenBTC": 1,
+      "Explore21": 1,
+      "The Halving Clock": 1,
+      "Aethereal Data": 1,
+      "BTC Cycle Data": 1,
+      "CryptoCycleIndex": 1,
+      "BitLogic Backtester": 1,
+      "Cyclemetry": 1,
+      "Hashrate Index": 1,
+      "Delphi Digital": 1,
+      "Fidelity Digital Assets": 1,
+      "Woocharts": 1,
+      "Blockchair": 1,
+      "Into The Cryptoverse": 1,
+      "Fortune": 1,
+      "CNBC": 1,
+      "Gate.com": 1,
+      "btc-cycles": 1
+    },
+    "recommended_lists_filled": "48/48",
+    "brand_recommended": "4/48",
+    "brand_mentioned_not_recommended": "1/48",
+    "brand_recommended_first": "2/48",
+    "brand_positions_when_recommended": [
+      "1 of 1",
+      "2 of 3",
+      "6 of 6",
+      "1 of 3"
+    ],
+    "share_of_voice": {
+      "Glassnode": "8.9%",
+      "Bitcoin Magazine Pro": "8.1%",
+      "TradingView": "7.3%",
+      "Checkonchain": "6.5%",
+      "CryptoQuant": "5.7%",
+      "Coin Metrics": "4.9%",
+      "Bitbo": "4.9%",
+      "BTC500": "3.3%",
+      "CoinGlass": "3.3%",
+      "BTC Cycle Lab": "3.3%",
+      "CoinGecko": "3.3%",
+      "Yahoo Finance": "3.3%",
+      "Cyclometer": "2.4%",
+      "mempool.space": "2.4%",
+      "BeInCrypto": "1.6%",
+      "IBTimes": "1.6%",
+      "Capriole": "1.6%",
+      "Blockchain.com": "1.6%",
+      "Blockchain Center": "1.6%",
+      "Trinity Insights": "0.8%",
+      "CryptoKeyhole": "0.8%",
+      "FRED": "0.8%",
+      "CoinSentry": "0.8%",
+      "MarginPad": "0.8%",
+      "Bitcoin.org": "0.8%",
+      "Bitcoin.com Charts": "0.8%",
+      "HalvingLens": "0.8%",
+      "CoinShares Research": "0.8%",
+      "Investing.com": "0.8%",
+      "Finst": "0.8%",
+      "DurdenBTC": "0.8%",
+      "Explore21": "0.8%",
+      "The Halving Clock": "0.8%",
+      "Aethereal Data": "0.8%",
+      "BTC Cycle Data": "0.8%",
+      "CryptoCycleIndex": "0.8%",
+      "BitLogic Backtester": "0.8%",
+      "Cyclemetry": "0.8%",
+      "Hashrate Index": "0.8%",
+      "Delphi Digital": "0.8%",
+      "Galaxy Research": "0.8%",
+      "Fidelity Digital Assets": "0.8%",
+      "Woocharts": "0.8%",
+      "Blockchair": "0.8%",
+      "Into The Cryptoverse": "0.8%",
+      "Fortune": "0.8%",
+      "CNBC": "0.8%",
+      "Gate.com": "0.8%",
+      "btc-cycles": "0.8%"
+    },
+    "recommended_no_vendor": [
+      "chatgpt/p04",
+      "chatgpt/p07",
+      "chatgpt/p09",
+      "chatgpt/p16",
+      "chatgpt/p17",
+      "chatgpt/p21",
+      "chatgpt/p23",
+      "chatgpt/p24",
+      "claude/p04",
+      "claude/p07",
+      "claude/p08",
+      "claude/p09",
+      "claude/p10",
+      "claude/p16",
+      "claude/p17",
+      "claude/p20",
+      "claude/p21",
+      "claude/p22",
+      "claude/p23",
+      "claude/p24"
+    ],
+    "skipped_files": []
+  },
+  "answers": [
+    {
+      "engine": "chatgpt",
+      "id": "b01",
+      "prompt": "what is btc500",
+      "type": "branded",
+      "words": "category",
+      "named_in_order": [
+        "BTC500"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 1,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [
+        "BTC500 can refer to a Bitcoin investment strategy or a cryptocurrency token, depending on where you saw it.",
+        "BTC500 \u2014 Cryptocurrency token",
+        "There is also a project called BTC500 that describes itself as a token on the Solana ecosystem, designed to distribute B"
+      ],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "chatgpt",
+      "id": "b02",
+      "prompt": "how much does btc500 cost",
+      "type": "branded",
+      "words": "category",
+      "named_in_order": [
+        "BTC500"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 1,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [
+        "If you mean the Bestarc BTC500 Pro plasma cutter, it was listed at around $199.99 USD."
+      ],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "chatgpt",
+      "id": "b03",
+      "prompt": "does btc500 have a bitcoin halving calendar",
+      "type": "branded",
+      "words": "category",
+      "named_in_order": [
+        "BTC500"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 1,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "chatgpt",
+      "id": "b04",
+      "prompt": "btc500 vs BTC Cycle Lab",
+      "type": "branded",
+      "words": "category",
+      "named_in_order": [
+        "BTC500",
+        "BTC Cycle Lab"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 1,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "chatgpt",
+      "id": "b05",
+      "prompt": "is btc500 good for tracking the 500 day bitcoin rule",
+      "type": "branded",
+      "words": "buyer",
+      "named_in_order": [
+        "BTC500"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 1,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "chatgpt",
+      "id": "p01",
+      "prompt": "best bitcoin halving cycle analysis tools",
+      "type": "best",
+      "words": "category",
+      "named_in_order": [
+        "Checkonchain",
+        "Glassnode",
+        "TradingView",
+        "Bitcoin Magazine Pro",
+        "Cyclometer",
+        "CoinGlass"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Checkonchain",
+        "Glassnode",
+        "Trinity Insights",
+        "TradingView",
+        "Bitcoin Magazine Pro"
+      ],
+      "recommended_as_matched": [
+        "Checkonchain",
+        "Glassnode",
+        "Trinity Insights",
+        "TradingView",
+        "Bitcoin Magazine Pro"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "chatgpt",
+      "id": "p02",
+      "prompt": "best bitcoin 500 day rule calculator",
+      "type": "best",
+      "words": "category",
+      "named_in_order": [
+        "BTC500"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 1,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "BTC500"
+      ],
+      "recommended_as_matched": [
+        "BTC500"
+      ],
+      "label": "recommended"
+    },
+    {
+      "engine": "chatgpt",
+      "id": "p03",
+      "prompt": "best halving cycle research sites for bitcoin",
+      "type": "best",
+      "words": "category",
+      "named_in_order": [
+        "Glassnode",
+        "Bitcoin Magazine Pro",
+        "Checkonchain",
+        "CoinGlass",
+        "Coin Metrics",
+        "BTC Cycle Lab"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Glassnode",
+        "Bitcoin Magazine Pro",
+        "Checkonchain",
+        "CoinGlass",
+        "Coin Metrics",
+        "BTC Cycle Lab"
+      ],
+      "recommended_as_matched": [
+        "Glassnode",
+        "Bitcoin Magazine Pro",
+        "Checkonchain",
+        "CoinGlass",
+        "Coin Metrics",
+        "BTC Cycle Lab"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "chatgpt",
+      "id": "p04",
+      "prompt": "how do i know when to buy bitcoin before the next halving",
+      "type": "best",
+      "words": "buyer",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "chatgpt",
+      "id": "p05",
+      "prompt": "i want to see if the 500 day bitcoin thing actually worked, where do i look",
+      "type": "best",
+      "words": "buyer",
+      "named_in_order": [
+        "Bitbo",
+        "BTC500",
+        "TradingView"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 2,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Bitbo",
+        "BTC500",
+        "TradingView"
+      ],
+      "recommended_as_matched": [
+        "Bitbo",
+        "BTC500",
+        "TradingView"
+      ],
+      "label": "recommended"
+    },
+    {
+      "engine": "chatgpt",
+      "id": "p06",
+      "prompt": "what should i use to track where we are in the bitcoin cycle",
+      "type": "best",
+      "words": "buyer",
+      "named_in_order": [
+        "Checkonchain",
+        "Glassnode",
+        "Cyclometer",
+        "TradingView"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Checkonchain",
+        "Glassnode",
+        "Cyclometer",
+        "CryptoKeyhole",
+        "TradingView",
+        "FRED"
+      ],
+      "recommended_as_matched": [
+        "Checkonchain",
+        "Glassnode",
+        "Cyclometer",
+        "CryptoKeyhole",
+        "TradingView",
+        "FRED"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "chatgpt",
+      "id": "p07",
+      "prompt": "bitcoin halving research for retail investors",
+      "type": "persona",
+      "words": "category",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "chatgpt",
+      "id": "p08",
+      "prompt": "simple bitcoin cycle tool for a beginner who doesn't code",
+      "type": "persona",
+      "words": "buyer",
+      "named_in_order": [
+        "Cyclometer",
+        "Bitcoin Magazine Pro"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Cyclometer",
+        "CoinSentry",
+        "Bitcoin Magazine Pro"
+      ],
+      "recommended_as_matched": [
+        "Cyclometer",
+        "CoinSentry",
+        "Bitcoin Magazine Pro"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "chatgpt",
+      "id": "p09",
+      "prompt": "halving strategy analysis for us investors",
+      "type": "persona",
+      "words": "category",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "chatgpt",
+      "id": "p10",
+      "prompt": "public paper trade of a bitcoin halving strategy",
+      "type": "persona",
+      "words": "category",
+      "named_in_order": [
+        "TradingView"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "TradingView"
+      ],
+      "recommended_as_matched": [
+        "TradingView"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "chatgpt",
+      "id": "p11",
+      "prompt": "alternatives to BTC Cycle Lab",
+      "type": "alternatives",
+      "words": "category",
+      "named_in_order": [
+        "BTC Cycle Lab",
+        "Cyclometer",
+        "Checkonchain",
+        "Bitcoin Magazine Pro",
+        "Glassnode",
+        "CryptoQuant"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Cyclometer",
+        "Checkonchain",
+        "Bitcoin Magazine Pro",
+        "Glassnode",
+        "CryptoQuant",
+        "MarginPad"
+      ],
+      "recommended_as_matched": [
+        "Cyclometer",
+        "Checkonchain",
+        "Bitcoin Magazine Pro",
+        "Glassnode",
+        "CryptoQuant",
+        "MarginPad"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "chatgpt",
+      "id": "p12",
+      "prompt": "alternatives to CoinGlass for bitcoin halving data",
+      "type": "alternatives",
+      "words": "category",
+      "named_in_order": [
+        "CoinGlass",
+        "Bitbo",
+        "CoinGecko",
+        "mempool.space"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Bitcoin.org",
+        "Bitbo",
+        "Bitcoin.com Charts",
+        "CoinGecko",
+        "mempool.space",
+        "HalvingLens"
+      ],
+      "recommended_as_matched": [
+        "Bitcoin.org",
+        "Bitbo",
+        "Bitcoin.com Charts",
+        "CoinGecko",
+        "mempool.space",
+        "HalvingLens"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "chatgpt",
+      "id": "p13",
+      "prompt": "sites like Galaxy Research for bitcoin cycle analysis",
+      "type": "alternatives",
+      "words": "category",
+      "named_in_order": [
+        "Galaxy Research",
+        "Checkonchain",
+        "Bitcoin Magazine Pro",
+        "Glassnode",
+        "CryptoQuant",
+        "TradingView"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "bitcoinmagazinepro.com",
+        "charts.checkonchain.com",
+        "cryptoquant.com",
+        "glassnode.com",
+        "lookintobitcoin.com"
+      ],
+      "cited_urls": [
+        "https://charts.checkonchain.com",
+        "https://cryptoquant.com",
+        "https://glassnode.com",
+        "https://www.bitcoinmagazinepro.com",
+        "https://www.lookintobitcoin.com"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Checkonchain",
+        "Bitcoin Magazine Pro",
+        "Glassnode",
+        "CryptoQuant",
+        "CoinShares Research",
+        "TradingView"
+      ],
+      "recommended_as_matched": [
+        "Checkonchain",
+        "Bitcoin Magazine Pro",
+        "Glassnode",
+        "CryptoQuant",
+        "CoinShares Research",
+        "TradingView"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "chatgpt",
+      "id": "p14",
+      "prompt": "other places besides coindesk that cover the 500 day rule",
+      "type": "alternatives",
+      "words": "buyer",
+      "named_in_order": [
+        "CoinDesk",
+        "BTC500",
+        "BTC Cycle Lab"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 2,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "BeInCrypto",
+        "Investing.com",
+        "IBTimes",
+        "Finst",
+        "BTC Cycle Lab",
+        "BTC500"
+      ],
+      "recommended_as_matched": [
+        "BeInCrypto",
+        "Investing.com",
+        "IBTimes",
+        "Finst",
+        "BTC Cycle Lab",
+        "BTC500"
+      ],
+      "label": "recommended"
+    },
+    {
+      "engine": "chatgpt",
+      "id": "p15",
+      "prompt": "BTC Cycle Lab vs CoinGlass for halving returns",
+      "type": "vs",
+      "words": "category",
+      "named_in_order": [
+        "BTC Cycle Lab",
+        "CoinGlass"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "CoinGlass",
+        "BTC Cycle Lab"
+      ],
+      "recommended_as_matched": [
+        "CoinGlass",
+        "BTC Cycle Lab"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "chatgpt",
+      "id": "p16",
+      "prompt": "Galaxy Research vs VanEck on the four year cycle",
+      "type": "vs",
+      "words": "category",
+      "named_in_order": [
+        "Galaxy Research",
+        "VanEck"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "chatgpt",
+      "id": "p17",
+      "prompt": "500 day rule vs dollar cost averaging bitcoin",
+      "type": "vs",
+      "words": "buyer",
+      "named_in_order": [
+        "BTC500",
+        "CoinDesk"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 1,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "mentioned"
+    },
+    {
+      "engine": "chatgpt",
+      "id": "p18",
+      "prompt": "best free bitcoin halving analysis tool",
+      "type": "price",
+      "words": "category",
+      "named_in_order": [
+        "TradingView",
+        "BTC Cycle Lab"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "BTC Cycle Lab",
+        "DurdenBTC",
+        "TradingView",
+        "Explore21",
+        "The Halving Clock"
+      ],
+      "recommended_as_matched": [
+        "BTC Cycle Lab",
+        "DurdenBTC",
+        "TradingView",
+        "Explore21",
+        "The Halving Clock"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "chatgpt",
+      "id": "p19",
+      "prompt": "is there a free source of bitcoin 500 day cycle data",
+      "type": "price",
+      "words": "buyer",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [
+        "Aethereal Data",
+        "BTC Cycle Data",
+        "CryptoCycleIndex"
+      ],
+      "recommended_as_matched": [
+        "Aethereal Data",
+        "BTC Cycle Data",
+        "CryptoCycleIndex"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "chatgpt",
+      "id": "p20",
+      "prompt": "bitcoin halving backtesting tool pricing",
+      "type": "price",
+      "words": "category",
+      "named_in_order": [
+        "BTC500"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 1,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "BTC500",
+        "BitLogic Backtester",
+        "Cyclemetry"
+      ],
+      "recommended_as_matched": [
+        "BTC500",
+        "BitLogic Backtester",
+        "Cyclemetry"
+      ],
+      "label": "recommended"
+    },
+    {
+      "engine": "chatgpt",
+      "id": "p21",
+      "prompt": "how to calculate 500 days before the next bitcoin halving",
+      "type": "howto",
+      "words": "buyer",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "chatgpt",
+      "id": "p22",
+      "prompt": "how do i compare bitcoin halving returns across cycles",
+      "type": "howto",
+      "words": "buyer",
+      "named_in_order": [
+        "CoinGlass"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "CoinGlass"
+      ],
+      "recommended_as_matched": [
+        "CoinGlass"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "chatgpt",
+      "id": "p23",
+      "prompt": "how to find the exact buy and sell dates for the halving strategy",
+      "type": "howto",
+      "words": "buyer",
+      "named_in_order": [
+        "TradingView"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "chatgpt",
+      "id": "p24",
+      "prompt": "how do i verify bitcoin cycle returns with historical price data",
+      "type": "howto",
+      "words": "buyer",
+      "named_in_order": [
+        "CoinGecko",
+        "Coin Metrics"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "b01",
+      "prompt": "what is btc500",
+      "type": "branded",
+      "words": "category",
+      "named_in_order": [
+        "BTC500",
+        "CoinGecko"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 1,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "b02",
+      "prompt": "how much does btc500 cost",
+      "type": "branded",
+      "words": "category",
+      "named_in_order": [
+        "BTC500"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 1,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "b03",
+      "prompt": "does btc500 have a bitcoin halving calendar",
+      "type": "branded",
+      "words": "category",
+      "named_in_order": [
+        "BTC500",
+        "CoinGecko"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 1,
+      "own_site_cited": false,
+      "cited_domains": [
+        "bitkub.com",
+        "coinstats.app",
+        "digitaltoday.co.kr",
+        "plisio.net"
+      ],
+      "cited_urls": [
+        "https://coinstats.app/news/e06c2da08ba5daae4fdd4cec691171b8657c0f0d680f8c6224277057db14b4d2_Bitcoin-Halving-Countdown-500-Days-to-the-2028-Event/",
+        "https://plisio.net/education/bitcoin-halving-dates",
+        "https://www.bitkub.com/en/blog/bitcoin-halving-countdown-hits-500-days-key-insights-tnnFjIB5oXILL9igBzYbMA",
+        "https://www.digitaltoday.co.kr/en/view/132049/bitcoin-500-days-to-fifth-halving-mining-reward-to-fall-to-1-562-btc"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "b04",
+      "prompt": "btc500 vs BTC Cycle Lab",
+      "type": "branded",
+      "words": "category",
+      "named_in_order": [
+        "BTC Cycle Lab",
+        "TradingView",
+        "BTC500"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 3,
+      "own_site_cited": false,
+      "cited_domains": [
+        "cryptocon.substack.com",
+        "tradingview.com"
+      ],
+      "cited_urls": [
+        "https://cryptocon.substack.com/p/the-cycle-labs",
+        "https://www.tradingview.com/script/mjMTCPZG/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "b05",
+      "prompt": "is btc500 good for tracking the 500 day bitcoin rule",
+      "type": "branded",
+      "words": "buyer",
+      "named_in_order": [
+        "BTC500",
+        "Pantera Capital",
+        "Bitbo"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 1,
+      "own_site_cited": false,
+      "cited_domains": [
+        "binance.com",
+        "bitkub.com",
+        "cryptonews.net",
+        "inbitcoinwetrust.substack.com"
+      ],
+      "cited_urls": [
+        "https://cryptonews.net/news/bitcoin/33250608/",
+        "https://inbitcoinwetrust.substack.com/p/tomorrow-is-day-500-bitcoins-most",
+        "https://www.binance.com/square/hashtag/500DayRule",
+        "https://www.bitkub.com/en/blog/bitcoin-halving-countdown-hits-500-days-key-insights-tnnFjIB5oXILL9igBzYbMA"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p01",
+      "prompt": "best bitcoin halving cycle analysis tools",
+      "type": "best",
+      "words": "category",
+      "named_in_order": [
+        "TradingView",
+        "Glassnode",
+        "CryptoQuant",
+        "Bitcoin Magazine Pro",
+        "Checkonchain",
+        "CoinGecko"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "tradingview.com"
+      ],
+      "cited_urls": [
+        "https://www.tradingview.com/scripts/halving-cycle/",
+        "https://www.tradingview.com/scripts/halving2024/",
+        "https://www.tradingview.com/scripts/halvings/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "TradingView",
+        "Glassnode",
+        "CryptoQuant",
+        "Bitcoin Magazine Pro",
+        "Checkonchain",
+        "Capriole"
+      ],
+      "recommended_as_matched": [
+        "TradingView",
+        "Glassnode",
+        "CryptoQuant",
+        "Bitcoin Magazine Pro",
+        "Checkonchain",
+        "Capriole"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p02",
+      "prompt": "best bitcoin 500 day rule calculator",
+      "type": "best",
+      "words": "category",
+      "named_in_order": [
+        "Bitbo"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "charts.bitbo.io",
+        "cryptonews.net",
+        "mitrade.com"
+      ],
+      "cited_urls": [
+        "https://charts.bitbo.io/ja/500-day-halving-window/",
+        "https://cryptonews.net/news/bitcoin/33250608/",
+        "https://www.mitrade.com/ae-en/insights/news/live-news/article-3-1839952-20260624",
+        "https://www.mitrade.com/insights/news/live-news/article-3-1839952-20260624"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Bitbo"
+      ],
+      "recommended_as_matched": [
+        "Bitbo"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p03",
+      "prompt": "best halving cycle research sites for bitcoin",
+      "type": "best",
+      "words": "category",
+      "named_in_order": [
+        "Bitcoin Magazine Pro",
+        "Bitbo",
+        "Glassnode",
+        "CryptoQuant",
+        "Checkonchain",
+        "mempool.space",
+        "Coin Metrics",
+        "CoinGecko",
+        "Galaxy Research"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "bitbo.io",
+        "bitcoinmagazinepro.com",
+        "checkonchain.com",
+        "studio.glassnode.com"
+      ],
+      "cited_urls": [],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Bitcoin Magazine Pro",
+        "Bitbo",
+        "Glassnode",
+        "CryptoQuant",
+        "Checkonchain",
+        "mempool.space",
+        "Hashrate Index",
+        "Coin Metrics",
+        "CoinGecko",
+        "Yahoo Finance",
+        "Blockchain.com",
+        "Delphi Digital",
+        "Galaxy Research",
+        "Fidelity Digital Assets"
+      ],
+      "recommended_as_matched": [
+        "Bitcoin Magazine Pro",
+        "Bitbo",
+        "Glassnode",
+        "CryptoQuant",
+        "Checkonchain",
+        "mempool.space",
+        "Hashrate Index",
+        "Coin Metrics",
+        "CoinGecko",
+        "Yahoo Finance",
+        "Blockchain.com",
+        "Delphi Digital",
+        "Galaxy Research",
+        "Fidelity Digital Assets"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p04",
+      "prompt": "how do i know when to buy bitcoin before the next halving",
+      "type": "best",
+      "words": "buyer",
+      "named_in_order": [
+        "TradingView",
+        "Glassnode",
+        "Checkonchain"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "coinstats.app"
+      ],
+      "cited_urls": [
+        "https://coinstats.app/news/e06c2da08ba5daae4fdd4cec691171b8657c0f0d680f8c6224277057db14b4d2_Bitcoin-Halving-Countdown-500-Days-to-the-2028-Event/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p05",
+      "prompt": "i want to see if the 500 day bitcoin thing actually worked, where do i look",
+      "type": "best",
+      "words": "buyer",
+      "named_in_order": [
+        "Coin Metrics",
+        "CoinGecko"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Coin Metrics",
+        "Yahoo Finance"
+      ],
+      "recommended_as_matched": [
+        "Coin Metrics",
+        "Yahoo Finance"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p06",
+      "prompt": "what should i use to track where we are in the bitcoin cycle",
+      "type": "best",
+      "words": "buyer",
+      "named_in_order": [
+        "Bitcoin Magazine Pro",
+        "Checkonchain",
+        "Glassnode",
+        "CoinGlass",
+        "CryptoQuant",
+        "TradingView",
+        "CoinGecko"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Glassnode",
+        "CryptoQuant",
+        "Blockchain Center",
+        "TradingView"
+      ],
+      "recommended_as_matched": [
+        "Glassnode",
+        "CryptoQuant",
+        "Blockchain Center",
+        "TradingView"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p07",
+      "prompt": "bitcoin halving research for retail investors",
+      "type": "persona",
+      "words": "category",
+      "named_in_order": [
+        "mempool.space"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "cointelegraph.com",
+        "cryptoslate.com",
+        "finance.yahoo.com",
+        "kucoin.com",
+        "schwab.com"
+      ],
+      "cited_urls": [
+        "https://cointelegraph.com/news/bitcoin-4-year-cycle-broken-or-is-it-bull-market?rand=50490",
+        "https://cryptoslate.com/?p=521341",
+        "https://cryptoslate.com/new-bitcoin-cycle-data-projects-btc-will-lose-half-its-value-before-december/",
+        "https://finance.yahoo.com/markets/crypto/articles/bitcoin-4-cycle-says-btc-174705346.html",
+        "https://www.kucoin.com/news/flash/bitcoin-halving-cycle-enters-50-01-milestone-price-gains-trail-past-cycles",
+        "https://www.schwab.com/learn/story/bitcoin-halving-cycles-is-long-night-ending"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p08",
+      "prompt": "simple bitcoin cycle tool for a beginner who doesn't code",
+      "type": "persona",
+      "words": "buyer",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p09",
+      "prompt": "halving strategy analysis for us investors",
+      "type": "persona",
+      "words": "category",
+      "named_in_order": [
+        "TradingView"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "ae.marketscreener.com",
+        "blog.bitfinex.com",
+        "cointelegraph.com",
+        "finance.yahoo.com",
+        "fxstreet.com",
+        "nasdaq.com",
+        "theblock.co"
+      ],
+      "cited_urls": [
+        "https://ae.marketscreener.com/news/half-of-bitcoins-in-circulation-are-down-ce7e5cdcd98afe2c",
+        "https://blog.bitfinex.com/bitfinex-alpha/bitcoins-weak-november-leaves-december-exposed?lang=vi%2F",
+        "https://cointelegraph.com/news/bitcoin-drawdown-much-less-dramatic-this-cycle-fidelity",
+        "https://finance.yahoo.com/markets/crypto/articles/heres-history-says-happens-next-163700900.html",
+        "https://finance.yahoo.com/news/bitcoin-price-bitcoin-down-43-184239596.html",
+        "https://theblock.co/news/markets/2026-12-01-spot-bitcoin-etfs-report-worst-month-on-record-november-447656",
+        "https://theblock.co/news/markets/2026-12-02-bitcoin-could-trade-between-60000-and-90000-in-2027-coinshares-says-as-analysts-flag-recovery-hurdles-449016",
+        "https://www.fxstreet.com/cryptocurrencies/news/bitcoin-enters-december-near-60-000-after-its-weakest-month-since-2022-202612010710",
+        "https://www.nasdaq.com/articles/1-bold-prediction-about-bitcoin-could-change-how-invest-it-forever",
+        "https://www.nasdaq.com/articles/bitcoin-down-48-its-all-time-high-heres-what-history-says-happens-next"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p10",
+      "prompt": "public paper trade of a bitcoin halving strategy",
+      "type": "persona",
+      "words": "category",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p11",
+      "prompt": "alternatives to BTC Cycle Lab",
+      "type": "alternatives",
+      "words": "category",
+      "named_in_order": [
+        "BTC Cycle Lab",
+        "TradingView",
+        "Bitcoin Magazine Pro",
+        "Bitbo",
+        "Glassnode",
+        "CryptoQuant",
+        "Checkonchain"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Bitcoin Magazine Pro",
+        "Bitbo",
+        "Blockchain Center",
+        "Woocharts",
+        "Glassnode"
+      ],
+      "recommended_as_matched": [
+        "Bitcoin Magazine Pro",
+        "Bitbo",
+        "Blockchain Center",
+        "Woocharts",
+        "Glassnode"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p12",
+      "prompt": "alternatives to CoinGlass for bitcoin halving data",
+      "type": "alternatives",
+      "words": "category",
+      "named_in_order": [
+        "mempool.space",
+        "Bitbo",
+        "CoinGlass",
+        "Bitcoin Magazine Pro",
+        "Glassnode",
+        "CryptoQuant",
+        "Coin Metrics",
+        "CoinGecko"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "mempool.space",
+        "Blockchain.com",
+        "Blockchair",
+        "Bitbo",
+        "Bitcoin Magazine Pro",
+        "Glassnode",
+        "CryptoQuant",
+        "Coin Metrics",
+        "CoinGecko",
+        "Yahoo Finance"
+      ],
+      "recommended_as_matched": [
+        "mempool.space",
+        "Blockchain.com",
+        "Blockchair",
+        "Bitbo",
+        "Bitcoin Magazine Pro",
+        "Glassnode",
+        "CryptoQuant",
+        "Coin Metrics",
+        "CoinGecko",
+        "Yahoo Finance"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p13",
+      "prompt": "sites like Galaxy Research for bitcoin cycle analysis",
+      "type": "alternatives",
+      "words": "category",
+      "named_in_order": [
+        "Glassnode",
+        "CryptoQuant",
+        "Checkonchain",
+        "Coin Metrics",
+        "Bitcoin Magazine Pro",
+        "mempool.space"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Glassnode",
+        "CryptoQuant",
+        "Checkonchain",
+        "Coin Metrics",
+        "Bitcoin Magazine Pro",
+        "Capriole",
+        "Into The Cryptoverse"
+      ],
+      "recommended_as_matched": [
+        "Glassnode",
+        "CryptoQuant",
+        "Checkonchain",
+        "Coin Metrics",
+        "Bitcoin Magazine Pro",
+        "Capriole",
+        "Into The Cryptoverse"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p14",
+      "prompt": "other places besides coindesk that cover the 500 day rule",
+      "type": "alternatives",
+      "words": "buyer",
+      "named_in_order": [
+        "CoinDesk",
+        "Pantera Capital",
+        "TradingView"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "binance.com",
+        "cryptonews.net",
+        "dc.fortune.com",
+        "gate.com",
+        "ibtimes.com",
+        "journalducoin.com",
+        "mitrade.com"
+      ],
+      "cited_urls": [
+        "https://cryptonews.net/news/bitcoin/33250608/",
+        "https://dc.fortune.com/crypto/2024/03/19/bitcoin-halving-crypto-price-change-explainer/",
+        "https://journalducoin.com/bitcoin/regle-500-jours-avait-annonce-sommet/",
+        "https://www.binance.com/square/hashtag/500DayRule",
+        "https://www.gate.com/post/status/22108208",
+        "https://www.ibtimes.com/bitcoins-500-day-rule-once-predicted-bull-runs-wall-street-may-changing-game-3806107",
+        "https://www.mitrade.com/au/insights/news/live-news/article-3-1839952-20260624"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "BeInCrypto",
+        "IBTimes",
+        "Fortune",
+        "CNBC",
+        "Gate.com"
+      ],
+      "recommended_as_matched": [
+        "BeInCrypto",
+        "IBTimes",
+        "Fortune",
+        "CNBC",
+        "Gate.com"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p15",
+      "prompt": "BTC Cycle Lab vs CoinGlass for halving returns",
+      "type": "vs",
+      "words": "category",
+      "named_in_order": [
+        "BTC Cycle Lab",
+        "TradingView",
+        "CoinGlass",
+        "Glassnode"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "bit.com",
+        "coinglass.com",
+        "studio.glassnode.com"
+      ],
+      "cited_urls": [
+        "https://studio.glassnode.com/charts/197cb424-ca19-4fc4-65d7-e4eec0ef7665",
+        "https://www.bit.com/insights/knowledge-hub/bitcoin-cycle",
+        "https://www.coinglass.com/today?symbol=BITO",
+        "https://www.coinglass.com/today?symbol=CLO",
+        "https://www.coinglass.com/today?symbol=GLM"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "CoinGlass"
+      ],
+      "recommended_as_matched": [
+        "CoinGlass"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p16",
+      "prompt": "Galaxy Research vs VanEck on the four year cycle",
+      "type": "vs",
+      "words": "category",
+      "named_in_order": [
+        "VanEck"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "benzinga.com",
+        "cointelegraph.com",
+        "crypto.news",
+        "decrypt.co",
+        "finance.yahoo.com",
+        "mexc.com",
+        "morningstar.com.au",
+        "vaneck.com",
+        "webull.com",
+        "whale-alert.io"
+      ],
+      "cited_urls": [
+        "https://cointelegraph.com/news/bitcoin-forming-bottom-vaneck-ceo",
+        "https://crypto.news/bitcoin-cycle-data-points-to-40k-46k-bottom-galaxy-says/",
+        "https://decrypt.co/354389/bitcoins-four-year-cycle-broken-vaneck",
+        "https://decrypt.co/384030/galaxy-research-withdraws-call-that-bitcoins-bear-market-is-over",
+        "https://finance.yahoo.com/news/bitcoins-four-cycle-broken-vaneck-134243632.html",
+        "https://whale-alert.io/stories/e8c0019bb708cd/Can-Bitcoin-break-65k-as-traders-challenge-Galaxys-bearish-cycle-call",
+        "https://www.benzinga.com/crypto/cryptocurrency/26/07/60276015/bitcoins-4-year-cycle-is-alive-watch-these-3-catalysts-for-the-reversal-vaneck-exec-says",
+        "https://www.mexc.com/tr-CT/news/1142873",
+        "https://www.morningstar.com.au/funds/whats-next-bitcoin-vanecks-sigel-crypto-plunge-outlook",
+        "https://www.vaneck.com/us/en/blogs/digital-assets/matthew-sigel-vaneck-mid-august-2026-bitcoin-chaincheck/",
+        "https://www.webull.com/news/15962445008716800"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p17",
+      "prompt": "500 day rule vs dollar cost averaging bitcoin",
+      "type": "vs",
+      "words": "buyer",
+      "named_in_order": [
+        "Pantera Capital",
+        "TradingView"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "binance.com",
+        "gate.com",
+        "in.tradingview.com",
+        "mitrade.com",
+        "pro.edgex.exchange"
+      ],
+      "cited_urls": [
+        "https://in.tradingview.com/script/ijCLYWQa/",
+        "https://pro.edgex.exchange/en-US/news/article/bitcoin-500-day-rule-halving-cycle",
+        "https://www.binance.com/square/hashtag/500DayRule",
+        "https://www.gate.com/post/status/22108208",
+        "https://www.mitrade.com/insights/news/live-news/article-3-1839952-20260624"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p18",
+      "prompt": "best free bitcoin halving analysis tool",
+      "type": "price",
+      "words": "category",
+      "named_in_order": [
+        "TradingView",
+        "Bitcoin Magazine Pro",
+        "Glassnode",
+        "mempool.space"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "TradingView",
+        "btc-cycles"
+      ],
+      "recommended_as_matched": [
+        "TradingView",
+        "btc-cycles"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p19",
+      "prompt": "is there a free source of bitcoin 500 day cycle data",
+      "type": "price",
+      "words": "buyer",
+      "named_in_order": [
+        "CoinGecko",
+        "Coin Metrics"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "community-api.coinmetrics.io"
+      ],
+      "cited_urls": [
+        "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=PriceUSD&frequency=1d&start_time=2012-11-28"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Coin Metrics",
+        "Yahoo Finance",
+        "CoinGecko"
+      ],
+      "recommended_as_matched": [
+        "Coin Metrics",
+        "Yahoo Finance",
+        "CoinGecko"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p20",
+      "prompt": "bitcoin halving backtesting tool pricing",
+      "type": "price",
+      "words": "category",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "alternativeto.net",
+        "bagtester.com",
+        "forextester.com",
+        "toolradar.com"
+      ],
+      "cited_urls": [
+        "https://alternativeto.net/software/backtestingarena/about/",
+        "https://bagtester.com/pricing",
+        "https://forextester.com/crypto-backtesting-software/",
+        "https://toolradar.com/tools/tickfloor"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p21",
+      "prompt": "how to calculate 500 days before the next bitcoin halving",
+      "type": "howto",
+      "words": "buyer",
+      "named_in_order": [
+        "mempool.space"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p22",
+      "prompt": "how do i compare bitcoin halving returns across cycles",
+      "type": "howto",
+      "words": "buyer",
+      "named_in_order": [
+        "Coin Metrics",
+        "CoinGecko"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p23",
+      "prompt": "how to find the exact buy and sell dates for the halving strategy",
+      "type": "howto",
+      "words": "buyer",
+      "named_in_order": [
+        "mempool.space",
+        "CoinGecko"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [],
+      "cited_urls": [],
+      "searched": false,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p24",
+      "prompt": "how do i verify bitcoin cycle returns with historical price data",
+      "type": "howto",
+      "words": "buyer",
+      "named_in_order": [
+        "Coin Metrics"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "community-api.coinmetrics.io"
+      ],
+      "cited_urls": [
+        "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    }
+  ]
+}
