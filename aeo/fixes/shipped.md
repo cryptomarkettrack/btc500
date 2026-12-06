@@ -6,7 +6,7 @@ were applied to existing files; no new URL, article or sitemap row was added.
 
 | Date | Fix | Commit / deployment | Prompts retested | Result |
 |---|---|---|---|---|
-| 2026-12-06 | 01 — `llms.txt` / `llms-full.txt` line 6 halving date → `{{HALVING_DATE}}` (April 12, 2028), was April 11 | pending | b03, p21 | `npm run build` pass; verify `/llms.txt` line 6 after deploy |
+| 2026-12-06 | 01 — `llms.txt` / `llms-full.txt` line 6 halving date → `{{HALVING_DATE}}` (April 12, 2028), was April 11 | 785000a → live on btc500.net | b03, p21 (next run) | `npm run build` pass; live `/llms.txt` and `/llms-full.txt` line 6 both read April 12, 2028 |
 | 2026-12-01 | 03 — render real proof figures in server HTML (`ProofBand.tsx`; `CounterRoll.tsx` no longer used) | 89092a4 → btc500-3vt3war15-cryptomarkettracks-projects.vercel.app (READY, btc500.net) | p01, p03, p18 | Local SSR: 4/4, +1,959%, +3,318% in raw HTML (was 0/4, +0%, +0%) |
 | 2026-12-01 | 04 — one buy-date rule across `cycle-faq.ts`, `ArticleDateNotice.tsx`, `llms.txt` | 89092a4 → btc500-3vt3war15-cryptomarkettracks-projects.vercel.app (READY, btc500.net) | p02, p21, p23 | Local SSR: "that published date is fixed" and "the published buy date was fixed when the paper position opened on November 28, 2026" present |
 | 2026-12-01 | 02 — BTC500 vs BTC Cycle Lab comparison section on existing `/articles/btc500-strategy` | 89092a4 → btc500-3vt3war15-cryptomarkettracks-projects.vercel.app (READY, btc500.net) | p11, p15, p16, p20, p03 | Local SSR: section present |
